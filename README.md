@@ -1,2 +1,1 @@
-# OOR
-OOR
+## SCRIPT BY MOTIVES.
