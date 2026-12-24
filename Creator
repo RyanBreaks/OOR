@@ -2,8 +2,9 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
+local GUIBuilder = loadstring("https://raw.githubusercontent.com/RyanBreaks/OOR/refs/heads/main/GUI%20Builder")
 local ShopItems = require(ReplicatedStorage:WaitForChild("ShopItems"))
-local buildGui = require(script.Parent:WaitForChild("MainGUIBuilder"))
+local buildGui = require(GUIBuilder)
 
 local TOGGLE_KEY = Enum.KeyCode.M
 local GREY = Color3.fromRGB(172, 172, 172)
