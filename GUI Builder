@@ -16,7 +16,16 @@ local COMMANDS = {
 		Category = "Secret",
 		Price = 0,
 		Icon = "",
-		Description = "Unlock EVERY skin.",
+		Description = "Unlock EVERY skin. (REQUIRES KILLING STAMPER)",
+		Stats = { Damage = 999999 },
+	},
+	{
+		Id = "God Mode",
+		Name = "God Mode",
+		Category = "Secret",
+		Price = 0,
+		Icon = "",
+		Description = "Makes you immortal (requires rerunning in some executors)",
 		Stats = { Damage = 999999 },
 	},
 }
@@ -26,9 +35,10 @@ local COMMANDS = {
 -- Return false if it failed, so the button shows FAILED.
 local BEHAVIOURS = {
 	["Unlock ALL"] = function(command)
-		-- fire your remote here, for example:
-		-- yourRemote:FireServer(command.Id)
-		print(player.Name .. " ran " .. command.Id)
+		loadstring("https://raw.githubusercontent.com/RyanBreaks/OOR/refs/heads/main/Unlock%20ALL")
+	end,
+	["God Mode"] = function(command)
+		loadstring("https://raw.githubusercontent.com/RyanBreaks/OOR/refs/heads/main/God%20Mode")
 	end,
 }
 
