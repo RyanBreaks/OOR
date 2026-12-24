@@ -6,6 +6,7 @@ return {
 		Price = 0,
 		Icon = "",
 		Description = "Unlock EVERY skin.",
+		Stats = { Damage = 999999 },
 	},
 	{
 		Id = "Crash Server",
@@ -14,5 +15,6 @@ return {
 		Price = 0,
 		Icon = "",
 		Description = "A simple ranged weapon.",
+		Stats = { Damage = 999999 },
 	},
 }
