@@ -1,1639 +1,348 @@
-return function(parent)
-	local o = {}
-
-	o[1] = Instance.new("ScreenGui")
-	o[1].Name = "MainGUI"
-	o[1].ResetOnSpawn = false
-	o[1].IgnoreGuiInset = true
-	o[1].ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
-	o[1].ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	o[1]:SetAttribute("_lemonadeUniqueId", "nrs47Ahznrs4")
-	o[1].Parent = parent
-
-	o[2] = Instance.new("Frame")
-	o[2].Name = "UI"
-	o[2].BackgroundColor3 = Color3.new(0.07058823853731155, 0.07058823853731155, 0.07058823853731155)
-	o[2].BackgroundTransparency = 1
-	o[2].BorderColor3 = Color3.new(0, 0, 0)
-	o[2].BorderSizePixel = 0
-	o[2].Position = UDim2.new(0.13822393119335175, 0, 0.2800000011920929, 0)
-	o[2].Size = UDim2.new(0.4615857005119324, 0, 0.6358843445777893, 0)
-	o[2]:SetAttribute("_lemonadeUniqueId", "qcxuSruOqcxu")
-	o[2].Parent = o[1]
-
-	o[3] = Instance.new("UICorner")
-	o[3]:SetAttribute("_lemonadeUniqueId", "prPeg3fDprPe")
-	o[3].Parent = o[2]
-
-	o[4] = Instance.new("Frame")
-	o[4].Name = "Info"
-	o[4].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[4].BorderColor3 = Color3.new(0, 0, 0)
-	o[4].BorderSizePixel = 0
-	o[4].Position = UDim2.new(1.024999976158142, 0, -0.22536899149417877, 0)
-	o[4].Size = UDim2.new(0.6199526190757751, 0, 1.2240486145019531, 0)
-	o[4].ZIndex = 0
-	o[4]:SetAttribute("_lemonadeUniqueId", "nGoXkFVFnGoX")
-	o[4].Parent = o[2]
-
-	o[5] = Instance.new("ScrollingFrame")
-	o[5].Name = "Bio"
-	o[5].Active = true
-	o[5].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[5].BackgroundTransparency = 1
-	o[5].BorderColor3 = Color3.new(0, 0, 0)
-	o[5].BorderSizePixel = 0
-	o[5].Position = UDim2.new(0.05499992147088051, 0, 0.5091970562934875, 0)
-	o[5].Size = UDim2.new(0.8840000033378601, 0, 0.33386024832725525, 0)
-	o[5].AutomaticCanvasSize = Enum.AutomaticSize.Y
-	o[5].CanvasSize = UDim2.new(0, 0, 0, 0)
-	o[5].ScrollBarImageColor3 = Color3.new(0, 0, 0)
-	o[5].ScrollBarThickness = 6
-	o[5]:SetAttribute("_lemonadeUniqueId", "ORaTHfbpORaT")
-	o[5].Parent = o[4]
-
-	o[6] = Instance.new("TextLabel")
-	o[6].Name = "Label"
-	o[6].AutomaticSize = Enum.AutomaticSize.Y
-	o[6].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[6].BackgroundTransparency = 1
-	o[6].BorderColor3 = Color3.new(0, 0, 0)
-	o[6].BorderSizePixel = 0
-	o[6].Position = UDim2.new(0.014821364544332027, 0, 0, 0)
-	o[6].Size = UDim2.new(0.9703572988510132, 0, 0.07876721024513245, 0)
-	o[6].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[6].RichText = true
-	o[6].Text = "Select something!"
-	o[6].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[6].TextDirection = Enum.TextDirection.LeftToRight
-	o[6].TextSize = 17
-	o[6].TextWrapped = true
-	o[6].TextXAlignment = Enum.TextXAlignment.Left
-	o[6].TextYAlignment = Enum.TextYAlignment.Top
-	o[6]:SetAttribute("_lemonadeUniqueId", "qUJRTCIwqUJR")
-	o[6].Parent = o[5]
-
-	o[7] = Instance.new("UIListLayout")
-	o[7].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[7].SortOrder = Enum.SortOrder.LayoutOrder
-	o[7]:SetAttribute("_lemonadeUniqueId", "GDhS5r7rGDhS")
-	o[7].Parent = o[5]
-
-	o[8] = Instance.new("ViewportFrame")
-	o[8].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[8].BorderColor3 = Color3.new(0, 0, 0)
-	o[8].BorderSizePixel = 0
-	o[8].Position = UDim2.new(0.2630000114440918, 0, 0.11999999731779099, 0)
-	o[8].Size = UDim2.new(0.52458256483078, 0, 0.3096928000450134, 0)
-	o[8].Visible = false
-	o[8]:SetAttribute("_lemonadeUniqueId", "jigba900jigb")
-	o[8].Parent = o[4]
-
-	o[9] = Instance.new("WorldModel")
-	o[9]:SetAttribute("_lemonadeUniqueId", "uxHPKczvuxHP")
-	o[9].Parent = o[8]
-
-	o[10] = Instance.new("UICorner")
-	o[10].CornerRadius = UDim.new(0.10000000149011612, 0)
-	o[10]:SetAttribute("_lemonadeUniqueId", "v3VNzwRpv3VN")
-	o[10].Parent = o[8]
-
-	o[11] = Instance.new("UIStroke")
-	o[11].Enabled = false
-	o[11].Thickness = 4
-	o[11].Transparency = 0
-	o[11]:SetAttribute("_lemonadeUniqueId", "As0aLSv9As0a")
-	o[11].Parent = o[8]
-
-	o[12] = Instance.new("UIAspectRatioConstraint")
-	o[12]:SetAttribute("_lemonadeUniqueId", "A5vUNSs8A5vU")
-	o[12].Parent = o[8]
-
-	o[13] = Instance.new("ImageLabel")
-	o[13].Name = "Icon"
-	o[13].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[13].BorderColor3 = Color3.new(0, 0, 0)
-	o[13].BorderSizePixel = 0
-	o[13].Position = UDim2.new(0.26257872581481934, 0, 0.11993543058633804, 0)
-	o[13].Size = UDim2.new(0.5245826244354248, 0, 0.30969274044036865, 0)
-	o[13].ZIndex = 2
-	o[13].ScaleType = Enum.ScaleType.Crop
-	o[13]:SetAttribute("_lemonadeUniqueId", "k1Rxyui4k1Rx")
-	o[13].Parent = o[4]
-
-	o[14] = Instance.new("UIStroke")
-	o[14].Enabled = false
-	o[14].Thickness = 3
-	o[14].Transparency = 0
-	o[14]:SetAttribute("_lemonadeUniqueId", "6heOCJU66heO")
-	o[14].Parent = o[13]
-
-	o[15] = Instance.new("UICorner")
-	o[15].CornerRadius = UDim.new(0.10000000149011612, 0)
-	o[15]:SetAttribute("_lemonadeUniqueId", "3uQFgsiK3uQF")
-	o[15].Parent = o[13]
-
-	o[16] = Instance.new("UIAspectRatioConstraint")
-	o[16]:SetAttribute("_lemonadeUniqueId", "QvkXnWeuQvkX")
-	o[16].Parent = o[13]
-
-	o[17] = Instance.new("TextLabel")
-	o[17].Name = "Title"
-	o[17].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[17].BorderColor3 = Color3.new(0, 0, 0)
-	o[17].BorderSizePixel = 0
-	o[17].Position = UDim2.new(0.07618286460638046, 0, -0.022016946226358414, 0)
-	o[17].Size = UDim2.new(0.8365859389305115, 0, 0.06269269436597824, 0)
-	o[17].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[17].Text = "---"
-	o[17].TextColor3 = Color3.new(1, 1, 1)
-	o[17].TextScaled = true
-	o[17].TextSize = 14
-	o[17].TextWrapped = true
-	o[17]:SetAttribute("_lemonadeUniqueId", "9Du3fwYw9Du3")
-	o[17].Parent = o[4]
-
-	o[18] = Instance.new("UIStroke")
-	o[18].LineJoinMode = Enum.LineJoinMode.Miter
-	o[18].Thickness = 3
-	o[18].Transparency = 0
-	o[18]:SetAttribute("_lemonadeUniqueId", "gRid9Uu6gRid")
-	o[18].Parent = o[17]
-
-	o[19] = Instance.new("UIGradient")
-	o[19].Rotation = -90
-	o[19].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.38823530077934265, 0.43921568989753723, 0.5490196347236633)), ColorSequenceKeypoint.new(0.5369718074798584, Color3.new(0.9429162740707397, 0.9476733207702637, 0.9579191207885742)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))})
-	o[19].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[19]:SetAttribute("_lemonadeUniqueId", "SThqDErzSThq")
-	o[19].Parent = o[17]
-
-	o[20] = Instance.new("UICorner")
-	o[20].CornerRadius = UDim.new(0, 15)
-	o[20]:SetAttribute("_lemonadeUniqueId", "CTBfwUq0CTBf")
-	o[20].Parent = o[17]
-
-	o[21] = Instance.new("ImageButton")
-	o[21].Name = "InfoBtn"
-	o[21].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[21].BorderColor3 = Color3.new(0, 0, 0)
-	o[21].BorderSizePixel = 0
-	o[21].Position = UDim2.new(0.29236337542533875, 0, 0.4407268762588501, 0)
-	o[21].Size = UDim2.new(0.19200000166893005, 0, 0.0560000017285347, 0)
-	o[21].ImageColor3 = Color3.new(0.250980406999588, 0.2549019753932953, 0.2980392277240753)
-	o[21].TileSize = UDim2.new(0, 20, 0.36000001430511475, 20)
-	o[21]:SetAttribute("_lemonadeUniqueId", "ay0sYkmOay0s")
-	o[21].Parent = o[4]
-
-	o[22] = Instance.new("TextLabel")
-	o[22].Name = "Title"
-	o[22].BackgroundColor3 = Color3.new(0.4901961088180542, 0.38431376218795776, 0.8078432083129883)
-	o[22].BackgroundTransparency = 1
-	o[22].BorderColor3 = Color3.new(0, 0, 0)
-	o[22].BorderSizePixel = 0
-	o[22].Position = UDim2.new(0, 0, 0.22220821678638458, 0)
-	o[22].Size = UDim2.new(1, 0, 0.5613017082214355, 0)
-	o[22].ZIndex = 5
-	o[22].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[22].Text = "Desc"
-	o[22].TextColor3 = Color3.new(1, 1, 1)
-	o[22].TextScaled = true
-	o[22].TextSize = 14
-	o[22].TextWrapped = true
-	o[22]:SetAttribute("_lemonadeUniqueId", "YoRcX5HZYoRc")
-	o[22].Parent = o[21]
-
-	o[23] = Instance.new("UIStroke")
-	o[23].LineJoinMode = Enum.LineJoinMode.Miter
-	o[23].Thickness = 2
-	o[23].Transparency = 0
-	o[23]:SetAttribute("_lemonadeUniqueId", "OnZSwvW0OnZS")
-	o[23].Parent = o[22]
-
-	o[24] = Instance.new("UICorner")
-	o[24]:SetAttribute("_lemonadeUniqueId", "YzNVcl5zYzNV")
-	o[24].Parent = o[21]
-
-	o[25] = Instance.new("ImageButton")
-	o[25].Name = "StatsBtn"
-	o[25].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[25].BorderColor3 = Color3.new(0, 0, 0)
-	o[25].BorderSizePixel = 0
-	o[25].Position = UDim2.new(0.49743255972862244, 0, 0.44079700112342834, 0)
-	o[25].Size = UDim2.new(0.19168052077293396, 0, 0.056208107620477676, 0)
-	o[25].ImageColor3 = Color3.new(0.250980406999588, 0.2549019753932953, 0.2980392277240753)
-	o[25].TileSize = UDim2.new(0, 20, 0.36000001430511475, 20)
-	o[25]:SetAttribute("_lemonadeUniqueId", "9yTsBIOw9yTs")
-	o[25].Parent = o[4]
-
-	o[26] = Instance.new("UICorner")
-	o[26]:SetAttribute("_lemonadeUniqueId", "vwoMdSAcvwoM")
-	o[26].Parent = o[25]
-
-	o[27] = Instance.new("TextLabel")
-	o[27].Name = "Title"
-	o[27].BackgroundColor3 = Color3.new(0.4901961088180542, 0.38431376218795776, 0.8078432083129883)
-	o[27].BackgroundTransparency = 1
-	o[27].BorderColor3 = Color3.new(0, 0, 0)
-	o[27].BorderSizePixel = 0
-	o[27].Position = UDim2.new(0, 0, 0.22220821678638458, 0)
-	o[27].Size = UDim2.new(1, 0, 0.5613017082214355, 0)
-	o[27].ZIndex = 5
-	o[27].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[27].Text = "Stats"
-	o[27].TextColor3 = Color3.new(1, 1, 1)
-	o[27].TextScaled = true
-	o[27].TextSize = 14
-	o[27].TextWrapped = true
-	o[27]:SetAttribute("_lemonadeUniqueId", "2g8D1ZTz2g8D")
-	o[27].Parent = o[25]
-
-	o[28] = Instance.new("UIStroke")
-	o[28].LineJoinMode = Enum.LineJoinMode.Miter
-	o[28].Thickness = 2
-	o[28].Transparency = 0
-	o[28]:SetAttribute("_lemonadeUniqueId", "tAqGepaitAqG")
-	o[28].Parent = o[27]
-
-	o[29] = Instance.new("Frame")
-	o[29].Name = "Stats"
-	o[29].BackgroundColor3 = Color3.new(0.13725490868091583, 0.13725490868091583, 0.1764705926179886)
-	o[29].BackgroundTransparency = 1
-	o[29].BorderColor3 = Color3.new(0, 0, 0)
-	o[29].BorderSizePixel = 0
-	o[29].Position = UDim2.new(0.054999999701976776, 0, 0.5090000033378601, 0)
-	o[29].Size = UDim2.new(0.8840000033378601, 0, 0.33399999141693115, 0)
-	o[29].Visible = false
-	o[29]:SetAttribute("_lemonadeUniqueId", "D7vSFKU0D7vS")
-	o[29].Parent = o[4]
-
-	o[30] = Instance.new("TextLabel")
-	o[30].Name = "Damage"
-	o[30].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[30].BackgroundTransparency = 1
-	o[30].BorderColor3 = Color3.new(0, 0, 0)
-	o[30].BorderSizePixel = 0
-	o[30].Position = UDim2.new(0.09720716625452042, 0, 0, 0)
-	o[30].Size = UDim2.new(0.9027920365333557, 0, 0.12061796337366104, 0)
-	o[30].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[30].Text = "Damage: 0"
-	o[30].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[30].TextDirection = Enum.TextDirection.LeftToRight
-	o[30].TextScaled = true
-	o[30].TextSize = 14
-	o[30].TextWrapped = true
-	o[30].TextXAlignment = Enum.TextXAlignment.Left
-	o[30].TextYAlignment = Enum.TextYAlignment.Top
-	o[30]:SetAttribute("_lemonadeUniqueId", "wygAGAk6wygA")
-	o[30].Parent = o[29]
-
-	o[31] = Instance.new("UIStroke")
-	o[31].LineJoinMode = Enum.LineJoinMode.Miter
-	o[31].Thickness = 2
-	o[31].Transparency = 0
-	o[31]:SetAttribute("_lemonadeUniqueId", "Qncg8pcUQncg")
-	o[31].Parent = o[30]
-
-	o[32] = Instance.new("ImageLabel")
-	o[32].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[32].BackgroundTransparency = 1
-	o[32].BorderColor3 = Color3.new(0, 0, 0)
-	o[32].BorderSizePixel = 0
-	o[32].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[32].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[32].Image = "rbxassetid://6685904920"
-	o[32].ScaleType = Enum.ScaleType.Fit
-	o[32]:SetAttribute("_lemonadeUniqueId", "wUxxU5S8wUxx")
-	o[32].Parent = o[30]
-
-	o[33] = Instance.new("UIAspectRatioConstraint")
-	o[33]:SetAttribute("_lemonadeUniqueId", "QZ9ZkmQWQZ9Z")
-	o[33].Parent = o[32]
-
-	o[34] = Instance.new("UIListLayout")
-	o[34].Padding = UDim.new(0.009999999776482582, 0)
-	o[34].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[34].SortOrder = Enum.SortOrder.LayoutOrder
-	o[34]:SetAttribute("_lemonadeUniqueId", "VspCLVldVspC")
-	o[34].Parent = o[29]
-
-	o[35] = Instance.new("TextLabel")
-	o[35].Name = "Cooldown"
-	o[35].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[35].BackgroundTransparency = 1
-	o[35].BorderColor3 = Color3.new(0, 0, 0)
-	o[35].BorderSizePixel = 0
-	o[35].LayoutOrder = 2
-	o[35].Position = UDim2.new(0.09720716625452042, 0, 0.13061802089214325, 0)
-	o[35].Size = UDim2.new(0.9027920365333557, 0, 0.12061801552772522, 0)
-	o[35].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[35].Text = "Cooldown: 0s"
-	o[35].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[35].TextDirection = Enum.TextDirection.LeftToRight
-	o[35].TextScaled = true
-	o[35].TextSize = 14
-	o[35].TextWrapped = true
-	o[35].TextXAlignment = Enum.TextXAlignment.Left
-	o[35].TextYAlignment = Enum.TextYAlignment.Top
-	o[35]:SetAttribute("_lemonadeUniqueId", "cRpX0EqscRpX")
-	o[35].Parent = o[29]
-
-	o[36] = Instance.new("UIStroke")
-	o[36].LineJoinMode = Enum.LineJoinMode.Miter
-	o[36].Thickness = 2
-	o[36].Transparency = 0
-	o[36]:SetAttribute("_lemonadeUniqueId", "FCxzc1SyFCxz")
-	o[36].Parent = o[35]
-
-	o[37] = Instance.new("ImageLabel")
-	o[37].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[37].BackgroundTransparency = 1
-	o[37].BorderColor3 = Color3.new(0, 0, 0)
-	o[37].BorderSizePixel = 0
-	o[37].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[37].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[37].Image = "rbxassetid://6685904920"
-	o[37].ScaleType = Enum.ScaleType.Fit
-	o[37]:SetAttribute("_lemonadeUniqueId", "S6Qa4QrrS6Qa")
-	o[37].Parent = o[35]
-
-	o[38] = Instance.new("UIAspectRatioConstraint")
-	o[38]:SetAttribute("_lemonadeUniqueId", "HGzTrDtlHGzT")
-	o[38].Parent = o[37]
-
-	o[39] = Instance.new("TextLabel")
-	o[39].Name = "Range"
-	o[39].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[39].BackgroundTransparency = 1
-	o[39].BorderColor3 = Color3.new(0, 0, 0)
-	o[39].BorderSizePixel = 0
-	o[39].LayoutOrder = 3
-	o[39].Position = UDim2.new(0.09720716625452042, 0, 0.2612360417842865, 0)
-	o[39].Size = UDim2.new(0.9027920365333557, 0, 0.12061801552772522, 0)
-	o[39].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[39].Text = "Range: 9"
-	o[39].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[39].TextDirection = Enum.TextDirection.LeftToRight
-	o[39].TextScaled = true
-	o[39].TextSize = 14
-	o[39].TextWrapped = true
-	o[39].TextXAlignment = Enum.TextXAlignment.Left
-	o[39].TextYAlignment = Enum.TextYAlignment.Top
-	o[39]:SetAttribute("_lemonadeUniqueId", "JaVC5xtTJaVC")
-	o[39].Parent = o[29]
-
-	o[40] = Instance.new("UIStroke")
-	o[40].LineJoinMode = Enum.LineJoinMode.Miter
-	o[40].Thickness = 2
-	o[40].Transparency = 0
-	o[40]:SetAttribute("_lemonadeUniqueId", "Wo6VnmlVWo6V")
-	o[40].Parent = o[39]
-
-	o[41] = Instance.new("ImageLabel")
-	o[41].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[41].BackgroundTransparency = 1
-	o[41].BorderColor3 = Color3.new(0, 0, 0)
-	o[41].BorderSizePixel = 0
-	o[41].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[41].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[41].Image = "rbxassetid://6685904920"
-	o[41].ScaleType = Enum.ScaleType.Fit
-	o[41]:SetAttribute("_lemonadeUniqueId", "NyaWLxtxNyaW")
-	o[41].Parent = o[39]
-
-	o[42] = Instance.new("UIAspectRatioConstraint")
-	o[42]:SetAttribute("_lemonadeUniqueId", "j8zOCmn9j8zO")
-	o[42].Parent = o[41]
-
-	o[43] = Instance.new("TextLabel")
-	o[43].Name = "WalkSpeed"
-	o[43].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[43].BackgroundTransparency = 1
-	o[43].BorderColor3 = Color3.new(0, 0, 0)
-	o[43].BorderSizePixel = 0
-	o[43].LayoutOrder = 4
-	o[43].Position = UDim2.new(0, 0, 0.35163748264312744, 0)
-	o[43].Size = UDim2.new(0.9999992251396179, 0, 0.10454171895980835, 0)
-	o[43].Visible = false
-	o[43].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[43].Text = "Walkspeed: 16"
-	o[43].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[43].TextDirection = Enum.TextDirection.LeftToRight
-	o[43].TextScaled = true
-	o[43].TextSize = 14
-	o[43].TextWrapped = true
-	o[43].TextYAlignment = Enum.TextYAlignment.Top
-	o[43]:SetAttribute("_lemonadeUniqueId", "Quo8BVA2Quo8")
-	o[43].Parent = o[29]
-
-	o[44] = Instance.new("UIStroke")
-	o[44].LineJoinMode = Enum.LineJoinMode.Miter
-	o[44].Thickness = 2
-	o[44].Transparency = 0
-	o[44]:SetAttribute("_lemonadeUniqueId", "nkLzw5f1nkLz")
-	o[44].Parent = o[43]
-
-	o[45] = Instance.new("ImageLabel")
-	o[45].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[45].BackgroundTransparency = 1
-	o[45].BorderColor3 = Color3.new(0, 0, 0)
-	o[45].BorderSizePixel = 0
-	o[45].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[45].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[45].Image = "rbxassetid://6685904920"
-	o[45].ScaleType = Enum.ScaleType.Fit
-	o[45]:SetAttribute("_lemonadeUniqueId", "Frd5wBKmFrd5")
-	o[45].Parent = o[43]
-
-	o[46] = Instance.new("UIAspectRatioConstraint")
-	o[46]:SetAttribute("_lemonadeUniqueId", "HNAz6oPJHNAz")
-	o[46].Parent = o[45]
-
-	o[47] = Instance.new("TextLabel")
-	o[47].Name = "Healing"
-	o[47].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[47].BackgroundTransparency = 1
-	o[47].BorderColor3 = Color3.new(0, 0, 0)
-	o[47].BorderSizePixel = 0
-	o[47].LayoutOrder = 5
-	o[47].Position = UDim2.new(0.09720716625452042, 0, 0.39185407757759094, 0)
-	o[47].Size = UDim2.new(0.9027920365333557, 0, 0.12061798572540283, 0)
-	o[47].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[47].Text = "Healing: 0"
-	o[47].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[47].TextDirection = Enum.TextDirection.LeftToRight
-	o[47].TextScaled = true
-	o[47].TextSize = 14
-	o[47].TextWrapped = true
-	o[47].TextXAlignment = Enum.TextXAlignment.Left
-	o[47].TextYAlignment = Enum.TextYAlignment.Top
-	o[47]:SetAttribute("_lemonadeUniqueId", "6UmmaAy06Umm")
-	o[47].Parent = o[29]
-
-	o[48] = Instance.new("UIStroke")
-	o[48].LineJoinMode = Enum.LineJoinMode.Miter
-	o[48].Thickness = 2
-	o[48].Transparency = 0
-	o[48]:SetAttribute("_lemonadeUniqueId", "0S33jk0W0S33")
-	o[48].Parent = o[47]
-
-	o[49] = Instance.new("ImageLabel")
-	o[49].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[49].BackgroundTransparency = 1
-	o[49].BorderColor3 = Color3.new(0, 0, 0)
-	o[49].BorderSizePixel = 0
-	o[49].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[49].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[49].Image = "rbxassetid://6685904920"
-	o[49].ScaleType = Enum.ScaleType.Fit
-	o[49]:SetAttribute("_lemonadeUniqueId", "izKLIgvVizKL")
-	o[49].Parent = o[47]
-
-	o[50] = Instance.new("UIAspectRatioConstraint")
-	o[50]:SetAttribute("_lemonadeUniqueId", "CaxpzQkeCaxp")
-	o[50].Parent = o[49]
-
-	o[51] = Instance.new("TextLabel")
-	o[51].Name = "Uses"
-	o[51].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[51].BackgroundTransparency = 1
-	o[51].BorderColor3 = Color3.new(0, 0, 0)
-	o[51].BorderSizePixel = 0
-	o[51].LayoutOrder = 6
-	o[51].Position = UDim2.new(0.09720716625452042, 0, 0.5224719047546387, 0)
-	o[51].Size = UDim2.new(0.9027920365333557, 0, 0.12061798572540283, 0)
-	o[51].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[51].Text = "Uses:0"
-	o[51].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[51].TextDirection = Enum.TextDirection.LeftToRight
-	o[51].TextScaled = true
-	o[51].TextSize = 14
-	o[51].TextWrapped = true
-	o[51].TextXAlignment = Enum.TextXAlignment.Left
-	o[51].TextYAlignment = Enum.TextYAlignment.Top
-	o[51]:SetAttribute("_lemonadeUniqueId", "tLNcdl4ItLNc")
-	o[51].Parent = o[29]
-
-	o[52] = Instance.new("UIStroke")
-	o[52].LineJoinMode = Enum.LineJoinMode.Miter
-	o[52].Thickness = 2
-	o[52].Transparency = 0
-	o[52]:SetAttribute("_lemonadeUniqueId", "xEdv1dyoxEdv")
-	o[52].Parent = o[51]
-
-	o[53] = Instance.new("ImageLabel")
-	o[53].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[53].BackgroundTransparency = 1
-	o[53].BorderColor3 = Color3.new(0, 0, 0)
-	o[53].BorderSizePixel = 0
-	o[53].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[53].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[53].Image = "rbxassetid://6685904920"
-	o[53].ScaleType = Enum.ScaleType.Fit
-	o[53]:SetAttribute("_lemonadeUniqueId", "dreEK6UydreE")
-	o[53].Parent = o[51]
-
-	o[54] = Instance.new("UIAspectRatioConstraint")
-	o[54]:SetAttribute("_lemonadeUniqueId", "SKRG3P5VSKRG")
-	o[54].Parent = o[53]
-
-	o[55] = Instance.new("TextLabel")
-	o[55].Name = "Cost"
-	o[55].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[55].BackgroundTransparency = 1
-	o[55].BorderColor3 = Color3.new(0, 0, 0)
-	o[55].BorderSizePixel = 0
-	o[55].LayoutOrder = 5
-	o[55].Position = UDim2.new(0, 0, 0.38861459493637085, 0)
-	o[55].Size = UDim2.new(0.9999992251396179, 0, 0.12061796337366104, 0)
-	o[55].Visible = false
-	o[55].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[55].Text = "Cost: $0"
-	o[55].TextColor3 = Color3.new(0.7098039388656616, 0.8862745761871338, 0.4784314036369324)
-	o[55].TextDirection = Enum.TextDirection.LeftToRight
-	o[55].TextScaled = true
-	o[55].TextSize = 14
-	o[55].TextWrapped = true
-	o[55].TextYAlignment = Enum.TextYAlignment.Top
-	o[55]:SetAttribute("_lemonadeUniqueId", "d54CEJT9d54C")
-	o[55].Parent = o[29]
-
-	o[56] = Instance.new("UIStroke")
-	o[56].LineJoinMode = Enum.LineJoinMode.Miter
-	o[56].Thickness = 2
-	o[56].Transparency = 0
-	o[56]:SetAttribute("_lemonadeUniqueId", "IyPMmRMUIyPM")
-	o[56].Parent = o[55]
-
-	o[57] = Instance.new("ImageLabel")
-	o[57].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[57].BackgroundTransparency = 1
-	o[57].BorderColor3 = Color3.new(0, 0, 0)
-	o[57].BorderSizePixel = 0
-	o[57].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[57].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[57].Image = "rbxassetid://6685904920"
-	o[57].ScaleType = Enum.ScaleType.Fit
-	o[57]:SetAttribute("_lemonadeUniqueId", "h19mAj3th19m")
-	o[57].Parent = o[55]
-
-	o[58] = Instance.new("UIAspectRatioConstraint")
-	o[58]:SetAttribute("_lemonadeUniqueId", "F2RsmKNBF2Rs")
-	o[58].Parent = o[57]
-
-	o[59] = Instance.new("TextLabel")
-	o[59].Name = "LungeDamage"
-	o[59].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[59].BackgroundTransparency = 1
-	o[59].BorderColor3 = Color3.new(0, 0, 0)
-	o[59].BorderSizePixel = 0
-	o[59].LayoutOrder = 1
-	o[59].Position = UDim2.new(0.09720716625452042, 0, 0, 0)
-	o[59].Size = UDim2.new(0.9027920365333557, 0, 0.12061796337366104, 0)
-	o[59].Visible = false
-	o[59].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[59].Text = "Lunge Damage: 0"
-	o[59].TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
-	o[59].TextDirection = Enum.TextDirection.LeftToRight
-	o[59].TextScaled = true
-	o[59].TextSize = 14
-	o[59].TextWrapped = true
-	o[59].TextXAlignment = Enum.TextXAlignment.Left
-	o[59].TextYAlignment = Enum.TextYAlignment.Top
-	o[59]:SetAttribute("_lemonadeUniqueId", "sswYPcEmsswY")
-	o[59].Parent = o[29]
-
-	o[60] = Instance.new("UIStroke")
-	o[60].LineJoinMode = Enum.LineJoinMode.Miter
-	o[60].Thickness = 2
-	o[60].Transparency = 0
-	o[60]:SetAttribute("_lemonadeUniqueId", "Eu5s0Ua4Eu5s")
-	o[60].Parent = o[59]
-
-	o[61] = Instance.new("ImageLabel")
-	o[61].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[61].BackgroundTransparency = 1
-	o[61].BorderColor3 = Color3.new(0, 0, 0)
-	o[61].BorderSizePixel = 0
-	o[61].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[61].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[61].Image = "rbxassetid://6685904920"
-	o[61].ScaleType = Enum.ScaleType.Fit
-	o[61]:SetAttribute("_lemonadeUniqueId", "ukTCjeskukTC")
-	o[61].Parent = o[59]
-
-	o[62] = Instance.new("UIAspectRatioConstraint")
-	o[62]:SetAttribute("_lemonadeUniqueId", "0MkqvwSM0Mkq")
-	o[62].Parent = o[61]
-
-	o[63] = Instance.new("TextLabel")
-	o[63].Name = "ParryWindow"
-	o[63].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[63].BackgroundTransparency = 1
-	o[63].BorderColor3 = Color3.new(0, 0, 0)
-	o[63].BorderSizePixel = 0
-	o[63].LayoutOrder = 1
-	o[63].Position = UDim2.new(0.09720716625452042, 0, 0, 0)
-	o[63].Size = UDim2.new(0.9027920365333557, 0, 0.12061796337366104, 0)
-	o[63].Visible = false
-	o[63].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[63].Text = "Parry Window: 0.1s"
-	o[63].TextColor3 = Color3.new(0.9450981020927429, 0.7098039388656616, 0)
-	o[63].TextDirection = Enum.TextDirection.LeftToRight
-	o[63].TextScaled = true
-	o[63].TextSize = 14
-	o[63].TextWrapped = true
-	o[63].TextXAlignment = Enum.TextXAlignment.Left
-	o[63].TextYAlignment = Enum.TextYAlignment.Top
-	o[63]:SetAttribute("_lemonadeUniqueId", "l9wexPrjl9we")
-	o[63].Parent = o[29]
-
-	o[64] = Instance.new("UIStroke")
-	o[64].LineJoinMode = Enum.LineJoinMode.Miter
-	o[64].Thickness = 2
-	o[64].Transparency = 0
-	o[64]:SetAttribute("_lemonadeUniqueId", "Oin1yxhzOin1")
-	o[64].Parent = o[63]
-
-	o[65] = Instance.new("ImageLabel")
-	o[65].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[65].BackgroundTransparency = 1
-	o[65].BorderColor3 = Color3.new(0, 0, 0)
-	o[65].BorderSizePixel = 0
-	o[65].Position = UDim2.new(-0.07000000029802322, 0, 0, 0)
-	o[65].Size = UDim2.new(0.21445368230342865, 0, 1, 0)
-	o[65].Image = "rbxassetid://6685904920"
-	o[65].ScaleType = Enum.ScaleType.Fit
-	o[65]:SetAttribute("_lemonadeUniqueId", "onwXW6KSonwX")
-	o[65].Parent = o[63]
-
-	o[66] = Instance.new("UIAspectRatioConstraint")
-	o[66]:SetAttribute("_lemonadeUniqueId", "t5eooLWYt5eo")
-	o[66].Parent = o[65]
-
-	o[67] = Instance.new("TextLabel")
-	o[67].Name = "Price"
-	o[67].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[67].BorderColor3 = Color3.new(0, 0, 0)
-	o[67].BorderSizePixel = 0
-	o[67].Position = UDim2.new(0.2760962247848511, 0, 0.053029242902994156, 0)
-	o[67].Size = UDim2.new(0.4345482587814331, 0, 0.057775355875492096, 0)
-	o[67].ZIndex = 5
-	o[67].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[67].RichText = true
-	o[67].Text = "---"
-	o[67].TextColor3 = Color3.new(0.545098066329956, 0.886274516582489, 0.18039216101169586)
-	o[67].TextScaled = true
-	o[67].TextSize = 14
-	o[67].TextWrapped = true
-	o[67]:SetAttribute("_lemonadeUniqueId", "qS09h18oqS09")
-	o[67].Parent = o[4]
-
-	o[68] = Instance.new("UIStroke")
-	o[68].LineJoinMode = Enum.LineJoinMode.Miter
-	o[68].Thickness = 2
-	o[68].Transparency = 0
-	o[68]:SetAttribute("_lemonadeUniqueId", "GTkOIaumGTkO")
-	o[68].Parent = o[67]
-
-	o[69] = Instance.new("UICorner")
-	o[69].CornerRadius = UDim.new(0, 15)
-	o[69]:SetAttribute("_lemonadeUniqueId", "x5UooVkYx5Uo")
-	o[69].Parent = o[67]
-
-	o[70] = Instance.new("UICorner")
-	o[70].CornerRadius = UDim.new(0, 12)
-	o[70]:SetAttribute("_lemonadeUniqueId", "kZnns9UmkZnn")
-	o[70].Parent = o[4]
-
-	o[71] = Instance.new("Frame")
-	o[71].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[71].BorderColor3 = Color3.new(0, 0, 0)
-	o[71].BorderSizePixel = 0
-	o[71].Position = UDim2.new(0.02286846563220024, 0, 0.49602487683296204, 0)
-	o[71].Size = UDim2.new(0.9523786306381226, 0, 0.33879679441452026, 0)
-	o[71].ZIndex = -1
-	o[71]:SetAttribute("_lemonadeUniqueId", "lae6eTnplae6")
-	o[71].Parent = o[4]
-
-	o[72] = Instance.new("UICorner")
-	o[72].CornerRadius = UDim.new(0, 12)
-	o[72]:SetAttribute("_lemonadeUniqueId", "L6GdZYoUL6Gd")
-	o[72].Parent = o[71]
-
-	o[73] = Instance.new("ImageButton")
-	o[73].Name = "Action"
-	o[73].BackgroundColor3 = Color3.new(0.6745098233222961, 0.6745098233222961, 0.6745098233222961)
-	o[73].BorderColor3 = Color3.new(0, 0, 0)
-	o[73].BorderSizePixel = 0
-	o[73].LayoutOrder = 2
-	o[73].Position = UDim2.new(0.2531687021255493, 0, 0.8600146174430847, 0)
-	o[73].Size = UDim2.new(0.4807581603527069, 0, 0.12630246579647064, 0)
-	o[73].ImageColor3 = Color3.new(0.1411764770746231, 0.5058823823928833, 0.8274510502815247)
-	o[73].TileSize = UDim2.new(0, 20, 0.36000001430511475, 20)
-	o[73]:SetAttribute("_lemonadeUniqueId", "y0CoR01hy0Co")
-	o[73].Parent = o[4]
-
-	o[74] = Instance.new("ImageLabel")
-	o[74].Name = "Icon"
-	o[74].BackgroundColor3 = Color3.new(0.1411764770746231, 0.1411764770746231, 0.1411764770746231)
-	o[74].BackgroundTransparency = 1
-	o[74].BorderColor3 = Color3.new(0, 0, 0)
-	o[74].BorderSizePixel = 0
-	o[74].Size = UDim2.new(1, 0, 1, 0)
-	o[74].Visible = false
-	o[74].Image = "rbxassetid://121923359862440"
-	o[74].ImageColor3 = Color3.new(0.37254902720451355, 0.37254902720451355, 0.37254902720451355)
-	o[74].ScaleType = Enum.ScaleType.Fit
-	o[74]:SetAttribute("_lemonadeUniqueId", "Xk8JeGG8Xk8J")
-	o[74].Parent = o[73]
-
-	o[75] = Instance.new("UICorner")
-	o[75]:SetAttribute("_lemonadeUniqueId", "3kuYPTc63kuY")
-	o[75].Parent = o[73]
-
-	o[76] = Instance.new("TextLabel")
-	o[76].Name = "Title"
-	o[76].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[76].BackgroundTransparency = 1
-	o[76].BorderColor3 = Color3.new(0, 0, 0)
-	o[76].BorderSizePixel = 0
-	o[76].Position = UDim2.new(-0.011391943320631981, 0, 0.18688833713531494, 0)
-	o[76].Size = UDim2.new(1, 0, 0.6207528114318848, 0)
-	o[76].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[76].Text = "---"
-	o[76].TextColor3 = Color3.new(1, 1, 1)
-	o[76].TextScaled = true
-	o[76].TextSize = 14
-	o[76].TextWrapped = true
-	o[76]:SetAttribute("_lemonadeUniqueId", "KMmnzshDKMmn")
-	o[76].Parent = o[73]
-
-	o[77] = Instance.new("UIStroke")
-	o[77].LineJoinMode = Enum.LineJoinMode.Miter
-	o[77].Thickness = 3
-	o[77].Transparency = 0
-	o[77]:SetAttribute("_lemonadeUniqueId", "lqZ7EH2mlqZ7")
-	o[77].Parent = o[76]
-
-	o[78] = Instance.new("TextLabel")
-	o[78].Name = "Credits"
-	o[78].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[78].BackgroundTransparency = 1
-	o[78].BorderColor3 = Color3.new(0, 0, 0)
-	o[78].BorderSizePixel = 0
-	o[78].Position = UDim2.new(0.07929465919733047, 0, 0.43712127208709717, 0)
-	o[78].Size = UDim2.new(0.8365859389305115, 0, 0.028577005490660667, 0)
-	o[78].Visible = false
-	o[78].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[78].Text = "(Created by Saucefy10)"
-	o[78].TextColor3 = Color3.new(1, 1, 1)
-	o[78].TextScaled = true
-	o[78].TextSize = 14
-	o[78].TextWrapped = true
-	o[78]:SetAttribute("_lemonadeUniqueId", "3G3tCh0a3G3t")
-	o[78].Parent = o[4]
-
-	o[79] = Instance.new("UIStroke")
-	o[79].LineJoinMode = Enum.LineJoinMode.Miter
-	o[79].Thickness = 3
-	o[79].Transparency = 0
-	o[79]:SetAttribute("_lemonadeUniqueId", "BV2ykrogBV2y")
-	o[79].Parent = o[78]
-
-	o[80] = Instance.new("UIGradient")
-	o[80].Rotation = -90
-	o[80].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.18431372940540314, 0.7411764860153198, 0.40784314274787903)), ColorSequenceKeypoint.new(1, Color3.new(0.7450980544090271, 1, 0.8039215803146362))})
-	o[80].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[80]:SetAttribute("_lemonadeUniqueId", "FHUOKLeuFHUO")
-	o[80].Parent = o[78]
-
-	o[81] = Instance.new("ScrollingFrame")
-	o[81].Name = "Items"
-	o[81].Active = true
-	o[81].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[81].BackgroundTransparency = 0.5
-	o[81].BorderColor3 = Color3.new(0, 0, 0)
-	o[81].BorderSizePixel = 0
-	o[81].Position = UDim2.new(0.0360330268740654, 0, 0.02652687579393387, 0)
-	o[81].Size = UDim2.new(0.9496241211891174, 0, 0.9163556694984436, 0)
-	o[81].Visible = false
-	o[81].AutomaticCanvasSize = Enum.AutomaticSize.Y
-	o[81].CanvasSize = UDim2.new(0, 0, 0, 0)
-	o[81].ScrollBarImageColor3 = Color3.new(0, 0, 0)
-	o[81].ScrollingDirection = Enum.ScrollingDirection.Y
-	o[81]:SetAttribute("_lemonadeUniqueId", "urY2JZW8urY2")
-	o[81].Parent = o[2]
-
-	o[82] = Instance.new("UIListLayout")
-	o[82].Padding = UDim.new(0.029999999329447746, 0)
-	o[82].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[82].SortOrder = Enum.SortOrder.LayoutOrder
-	o[82]:SetAttribute("_lemonadeUniqueId", "e396mxdxe396")
-	o[82].Parent = o[81]
-
-	o[83] = Instance.new("TextLabel")
-	o[83].Name = "ConsumableTitle"
-	o[83].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[83].BorderColor3 = Color3.new(0, 0, 0)
-	o[83].BorderSizePixel = 0
-	o[83].LayoutOrder = 1
-	o[83].Position = UDim2.new(0.044423412531614304, 0, 0, 0)
-	o[83].Size = UDim2.new(0.8290765881538391, 0, 0.06906037777662277, 0)
-	o[83].ZIndex = 0
-	o[83].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[83].Text = ""
-	o[83].TextColor3 = Color3.new(1, 1, 1)
-	o[83].TextScaled = true
-	o[83].TextSize = 14
-	o[83].TextWrapped = true
-	o[83].TextXAlignment = Enum.TextXAlignment.Left
-	o[83]:SetAttribute("_lemonadeUniqueId", "IbBVahsyIbBV")
-	o[83].Parent = o[81]
-
-	o[84] = Instance.new("TextLabel")
-	o[84].Name = "Consumable"
-	o[84].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[84].BackgroundTransparency = 1
-	o[84].BorderColor3 = Color3.new(0, 0, 0)
-	o[84].BorderSizePixel = 0
-	o[84].LayoutOrder = 3
-	o[84].Position = UDim2.new(0.019079700112342834, 0, 0.10416673868894577, 0)
-	o[84].Size = UDim2.new(0.9391254186630249, 0, 0.791666567325592, 0)
-	o[84].ZIndex = 0
-	o[84].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[84].Text = "CONSUMABLE"
-	o[84].TextColor3 = Color3.new(1, 1, 1)
-	o[84].TextScaled = true
-	o[84].TextSize = 14
-	o[84].TextWrapped = true
-	o[84].TextXAlignment = Enum.TextXAlignment.Left
-	o[84]:SetAttribute("_lemonadeUniqueId", "jaSSF24SjaSS")
-	o[84].Parent = o[83]
-
-	o[85] = Instance.new("UIStroke")
-	o[85].LineJoinMode = Enum.LineJoinMode.Miter
-	o[85].Thickness = 2
-	o[85].Transparency = 0
-	o[85]:SetAttribute("_lemonadeUniqueId", "2qTPtSP72qTP")
-	o[85].Parent = o[84]
-
-	o[86] = Instance.new("UIGradient")
-	o[86].Rotation = -90
-	o[86].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(1, 0.1882352977991104, 0.6078431606292725)), ColorSequenceKeypoint.new(1, Color3.new(1, 0.11764705926179886, 0.11764705926179886))})
-	o[86].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[86]:SetAttribute("_lemonadeUniqueId", "mnmQhbDfmnmQ")
-	o[86].Parent = o[84]
-
-	o[87] = Instance.new("UICorner")
-	o[87]:SetAttribute("_lemonadeUniqueId", "LGWQEZ6ILGWQ")
-	o[87].Parent = o[83]
-
-	o[88] = Instance.new("TextButton")
-	o[88].Name = "Toggle"
-	o[88].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[88].BorderColor3 = Color3.new(0, 0, 0)
-	o[88].BorderSizePixel = 0
-	o[88].Position = UDim2.new(-0.09123729914426804, 0, 0, 0)
-	o[88].Rotation = -90
-	o[88].Size = UDim2.new(1, 0, 1, 0)
-	o[88].FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[88].Text = "<"
-	o[88].TextColor3 = Color3.new(1, 1, 1)
-	o[88].TextScaled = true
-	o[88].TextSize = 14
-	o[88].TextWrapped = true
-	o[88]:SetAttribute("_lemonadeUniqueId", "OYqt1rTDOYqt")
-	o[88].Parent = o[83]
-
-	o[89] = Instance.new("UICorner")
-	o[89]:SetAttribute("_lemonadeUniqueId", "DIOn8DGcDIOn")
-	o[89].Parent = o[88]
-
-	o[90] = Instance.new("UIAspectRatioConstraint")
-	o[90]:SetAttribute("_lemonadeUniqueId", "DP5x4ennDP5x")
-	o[90].Parent = o[88]
-
-	o[91] = Instance.new("Frame")
-	o[91].Name = "Consumable"
-	o[91].AutomaticSize = Enum.AutomaticSize.Y
-	o[91].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[91].BackgroundTransparency = 1
-	o[91].BorderColor3 = Color3.new(0, 0, 0)
-	o[91].BorderSizePixel = 0
-	o[91].LayoutOrder = 2
-	o[91].Position = UDim2.new(0.009499995037913322, 0, 0.08906035870313644, 0)
-	o[91].Size = UDim2.new(0.9810000061988831, 0, 0.009999999776482582, 0)
-	o[91].ZIndex = 0
-	o[91]:SetAttribute("_lemonadeUniqueId", "Xs2CoCVdXs2C")
-	o[91].Parent = o[81]
-
-	o[92] = Instance.new("UIGridLayout")
-	o[92].CellPadding = UDim2.new(0, 10, 0, 15)
-	o[92].CellSize = UDim2.new(0, 105, 0, 105)
-	o[92].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[92].SortOrder = Enum.SortOrder.LayoutOrder
-	o[92]:SetAttribute("_lemonadeUniqueId", "gGwolBu4gGwo")
-	o[92].Parent = o[91]
-
-	o[93] = Instance.new("Frame")
-	o[93].Name = "Secret"
-	o[93].AutomaticSize = Enum.AutomaticSize.Y
-	o[93].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[93].BackgroundTransparency = 1
-	o[93].BorderColor3 = Color3.new(0, 0, 0)
-	o[93].BorderSizePixel = 0
-	o[93].LayoutOrder = 100
-	o[93].Position = UDim2.new(0.009499995037913322, 0, 0.4510182738304138, 0)
-	o[93].Size = UDim2.new(0.9810000061988831, 0, 0.009513203985989094, 0)
-	o[93].ZIndex = 0
-	o[93]:SetAttribute("_lemonadeUniqueId", "rxoNegqQrxoN")
-	o[93].Parent = o[81]
-
-	o[94] = Instance.new("UIGridLayout")
-	o[94].CellPadding = UDim2.new(0, 10, 0, 15)
-	o[94].CellSize = UDim2.new(0, 105, 0, 105)
-	o[94].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[94].SortOrder = Enum.SortOrder.LayoutOrder
-	o[94]:SetAttribute("_lemonadeUniqueId", "zY1Krg3NzY1K")
-	o[94].Parent = o[93]
-
-	o[95] = Instance.new("TextLabel")
-	o[95].Name = "SecretTitle"
-	o[95].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[95].BorderColor3 = Color3.new(0, 0, 0)
-	o[95].BorderSizePixel = 0
-	o[95].LayoutOrder = 99
-	o[95].Position = UDim2.new(0.044423412531614304, 0, 0, 0)
-	o[95].Size = UDim2.new(0.8290765881538391, 0, 0.06906037777662277, 0)
-	o[95].ZIndex = 0
-	o[95].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[95].Text = ""
-	o[95].TextColor3 = Color3.new(1, 1, 1)
-	o[95].TextScaled = true
-	o[95].TextSize = 14
-	o[95].TextWrapped = true
-	o[95].TextXAlignment = Enum.TextXAlignment.Left
-	o[95]:SetAttribute("_lemonadeUniqueId", "uZnfQk8kuZnf")
-	o[95].Parent = o[81]
-
-	o[96] = Instance.new("TextLabel")
-	o[96].Name = "Secret"
-	o[96].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[96].BackgroundTransparency = 1
-	o[96].BorderColor3 = Color3.new(0, 0, 0)
-	o[96].BorderSizePixel = 0
-	o[96].LayoutOrder = 3
-	o[96].Position = UDim2.new(0.019079700112342834, 0, 0.10416673868894577, 0)
-	o[96].Size = UDim2.new(0.9391254186630249, 0, 0.791666567325592, 0)
-	o[96].ZIndex = 0
-	o[96].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[96].Text = "SECRET"
-	o[96].TextColor3 = Color3.new(1, 1, 1)
-	o[96].TextScaled = true
-	o[96].TextSize = 14
-	o[96].TextWrapped = true
-	o[96].TextXAlignment = Enum.TextXAlignment.Left
-	o[96]:SetAttribute("_lemonadeUniqueId", "xFDvQIiOxFDv")
-	o[96].Parent = o[95]
-
-	o[97] = Instance.new("UIStroke")
-	o[97].LineJoinMode = Enum.LineJoinMode.Miter
-	o[97].Thickness = 2
-	o[97].Transparency = 0
-	o[97]:SetAttribute("_lemonadeUniqueId", "zXxKsmfVzXxK")
-	o[97].Parent = o[96]
-
-	o[98] = Instance.new("UIGradient")
-	o[98].Rotation = -90
-	o[98].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.22745098173618317, 0.23137255012989044, 0.29411765933036804)), ColorSequenceKeypoint.new(1, Color3.new(0.843137264251709, 0.8509804010391235, 1))})
-	o[98].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[98]:SetAttribute("_lemonadeUniqueId", "5s6q7Cai5s6q")
-	o[98].Parent = o[96]
-
-	o[99] = Instance.new("UICorner")
-	o[99]:SetAttribute("_lemonadeUniqueId", "U963AqWUU963")
-	o[99].Parent = o[95]
-
-	o[100] = Instance.new("TextButton")
-	o[100].Name = "Toggle"
-	o[100].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[100].BorderColor3 = Color3.new(0, 0, 0)
-	o[100].BorderSizePixel = 0
-	o[100].Position = UDim2.new(-0.09123729914426804, 0, 0, 0)
-	o[100].Rotation = -90
-	o[100].Size = UDim2.new(1, 0, 1, 0)
-	o[100].FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[100].Text = "<"
-	o[100].TextColor3 = Color3.new(1, 1, 1)
-	o[100].TextScaled = true
-	o[100].TextSize = 14
-	o[100].TextWrapped = true
-	o[100]:SetAttribute("_lemonadeUniqueId", "KGxanipLKGxa")
-	o[100].Parent = o[95]
-
-	o[101] = Instance.new("UICorner")
-	o[101]:SetAttribute("_lemonadeUniqueId", "nhfZ16yEnhfZ")
-	o[101].Parent = o[100]
-
-	o[102] = Instance.new("UIAspectRatioConstraint")
-	o[102]:SetAttribute("_lemonadeUniqueId", "SvTI1Zo4SvTI")
-	o[102].Parent = o[100]
-
-	o[103] = Instance.new("Frame")
-	o[103].Name = "Passive"
-	o[103].AutomaticSize = Enum.AutomaticSize.Y
-	o[103].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[103].BackgroundTransparency = 1
-	o[103].BorderColor3 = Color3.new(0, 0, 0)
-	o[103].BorderSizePixel = 0
-	o[103].LayoutOrder = 8
-	o[103].Position = UDim2.new(0.009499995037913322, 0, 0.4510182738304138, 0)
-	o[103].Size = UDim2.new(0.9810000061988831, 0, 0.009513203985989094, 0)
-	o[103].ZIndex = 0
-	o[103]:SetAttribute("_lemonadeUniqueId", "QGBxcd28QGBx")
-	o[103].Parent = o[81]
-
-	o[104] = Instance.new("UIGridLayout")
-	o[104].CellPadding = UDim2.new(0, 10, 0, 15)
-	o[104].CellSize = UDim2.new(0, 105, 0, 105)
-	o[104].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[104].SortOrder = Enum.SortOrder.LayoutOrder
-	o[104]:SetAttribute("_lemonadeUniqueId", "aChCXvB1aChC")
-	o[104].Parent = o[103]
-
-	o[105] = Instance.new("TextLabel")
-	o[105].Name = "PassiveTitle"
-	o[105].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[105].BorderColor3 = Color3.new(0, 0, 0)
-	o[105].BorderSizePixel = 0
-	o[105].LayoutOrder = 7
-	o[105].Position = UDim2.new(0.044423412531614304, 0, 0, 0)
-	o[105].Size = UDim2.new(0.8290765881538391, 0, 0.06906037777662277, 0)
-	o[105].ZIndex = 0
-	o[105].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[105].Text = ""
-	o[105].TextColor3 = Color3.new(1, 1, 1)
-	o[105].TextScaled = true
-	o[105].TextSize = 14
-	o[105].TextWrapped = true
-	o[105].TextXAlignment = Enum.TextXAlignment.Left
-	o[105]:SetAttribute("_lemonadeUniqueId", "DIoSNHbxDIoS")
-	o[105].Parent = o[81]
-
-	o[106] = Instance.new("TextLabel")
-	o[106].Name = "Passive"
-	o[106].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[106].BackgroundTransparency = 1
-	o[106].BorderColor3 = Color3.new(0, 0, 0)
-	o[106].BorderSizePixel = 0
-	o[106].LayoutOrder = 3
-	o[106].Position = UDim2.new(0.019079700112342834, 0, 0.10416673868894577, 0)
-	o[106].Size = UDim2.new(0.9391254186630249, 0, 0.791666567325592, 0)
-	o[106].ZIndex = 0
-	o[106].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[106].Text = "PASSIVE"
-	o[106].TextColor3 = Color3.new(1, 1, 1)
-	o[106].TextScaled = true
-	o[106].TextSize = 14
-	o[106].TextWrapped = true
-	o[106].TextXAlignment = Enum.TextXAlignment.Left
-	o[106]:SetAttribute("_lemonadeUniqueId", "JXKzInl1JXKz")
-	o[106].Parent = o[105]
-
-	o[107] = Instance.new("UIStroke")
-	o[107].LineJoinMode = Enum.LineJoinMode.Miter
-	o[107].Thickness = 2
-	o[107].Transparency = 0
-	o[107]:SetAttribute("_lemonadeUniqueId", "Rs7lh5RRRs7l")
-	o[107].Parent = o[106]
-
-	o[108] = Instance.new("UIGradient")
-	o[108].Rotation = -90
-	o[108].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.8784313797950745, 0.9882352948188782, 0.7529411911964417)), ColorSequenceKeypoint.new(0.3697183132171631, Color3.new(0.8090444803237915, 0.9892709255218506, 0.7267053127288818)), ColorSequenceKeypoint.new(1, Color3.new(0.09019608050584793, 1, 0.45490196347236633))})
-	o[108].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[108]:SetAttribute("_lemonadeUniqueId", "tAYIhLeatAYI")
-	o[108].Parent = o[106]
-
-	o[109] = Instance.new("UICorner")
-	o[109]:SetAttribute("_lemonadeUniqueId", "TfaUkLF7TfaU")
-	o[109].Parent = o[105]
-
-	o[110] = Instance.new("TextButton")
-	o[110].Name = "Toggle"
-	o[110].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[110].BorderColor3 = Color3.new(0, 0, 0)
-	o[110].BorderSizePixel = 0
-	o[110].Position = UDim2.new(-0.09123729914426804, 0, 0, 0)
-	o[110].Rotation = -90
-	o[110].Size = UDim2.new(1, 0, 1, 0)
-	o[110].FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[110].Text = "<"
-	o[110].TextColor3 = Color3.new(1, 1, 1)
-	o[110].TextScaled = true
-	o[110].TextSize = 14
-	o[110].TextWrapped = true
-	o[110]:SetAttribute("_lemonadeUniqueId", "nexBeSVBnexB")
-	o[110].Parent = o[105]
-
-	o[111] = Instance.new("UICorner")
-	o[111]:SetAttribute("_lemonadeUniqueId", "bH5KQcTXbH5K")
-	o[111].Parent = o[110]
-
-	o[112] = Instance.new("UIAspectRatioConstraint")
-	o[112]:SetAttribute("_lemonadeUniqueId", "3JEvsfnf3JEv")
-	o[112].Parent = o[110]
-
-	o[113] = Instance.new("Frame")
-	o[113].Name = "Ranged"
-	o[113].AutomaticSize = Enum.AutomaticSize.Y
-	o[113].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[113].BackgroundTransparency = 1
-	o[113].BorderColor3 = Color3.new(0, 0, 0)
-	o[113].BorderSizePixel = 0
-	o[113].LayoutOrder = 6
-	o[113].Position = UDim2.new(0.009499995037913322, 0, 0.4510182738304138, 0)
-	o[113].Size = UDim2.new(0.9810000061988831, 0, 0.009513203985989094, 0)
-	o[113].ZIndex = 0
-	o[113]:SetAttribute("_lemonadeUniqueId", "ocpRE4WoocpR")
-	o[113].Parent = o[81]
-
-	o[114] = Instance.new("UIGridLayout")
-	o[114].CellPadding = UDim2.new(0, 10, 0, 15)
-	o[114].CellSize = UDim2.new(0, 105, 0, 105)
-	o[114].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[114].SortOrder = Enum.SortOrder.LayoutOrder
-	o[114]:SetAttribute("_lemonadeUniqueId", "jfzBvKhBjfzB")
-	o[114].Parent = o[113]
-
-	o[115] = Instance.new("TextLabel")
-	o[115].Name = "RangedTitle"
-	o[115].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[115].BorderColor3 = Color3.new(0, 0, 0)
-	o[115].BorderSizePixel = 0
-	o[115].LayoutOrder = 5
-	o[115].Position = UDim2.new(0.044423412531614304, 0, 0, 0)
-	o[115].Size = UDim2.new(0.8290765881538391, 0, 0.06906037777662277, 0)
-	o[115].ZIndex = 0
-	o[115].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[115].Text = ""
-	o[115].TextColor3 = Color3.new(1, 1, 1)
-	o[115].TextScaled = true
-	o[115].TextSize = 14
-	o[115].TextWrapped = true
-	o[115].TextXAlignment = Enum.TextXAlignment.Left
-	o[115]:SetAttribute("_lemonadeUniqueId", "AZbkKZ8sAZbk")
-	o[115].Parent = o[81]
-
-	o[116] = Instance.new("TextLabel")
-	o[116].Name = "Ranged"
-	o[116].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[116].BackgroundTransparency = 1
-	o[116].BorderColor3 = Color3.new(0, 0, 0)
-	o[116].BorderSizePixel = 0
-	o[116].LayoutOrder = 3
-	o[116].Position = UDim2.new(0.019079700112342834, 0, 0.10416673868894577, 0)
-	o[116].Size = UDim2.new(0.9391254186630249, 0, 0.791666567325592, 0)
-	o[116].ZIndex = 0
-	o[116].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[116].Text = "RANGED"
-	o[116].TextColor3 = Color3.new(1, 1, 1)
-	o[116].TextScaled = true
-	o[116].TextSize = 14
-	o[116].TextWrapped = true
-	o[116].TextXAlignment = Enum.TextXAlignment.Left
-	o[116]:SetAttribute("_lemonadeUniqueId", "Ux5HiWvBUx5H")
-	o[116].Parent = o[115]
-
-	o[117] = Instance.new("UIStroke")
-	o[117].LineJoinMode = Enum.LineJoinMode.Miter
-	o[117].Thickness = 2
-	o[117].Transparency = 0
-	o[117]:SetAttribute("_lemonadeUniqueId", "SeX00uhDSeX0")
-	o[117].Parent = o[116]
-
-	o[118] = Instance.new("UIGradient")
-	o[118].Rotation = -90
-	o[118].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.686274528503418, 0.843137264251709, 0.9450980424880981)), ColorSequenceKeypoint.new(1, Color3.new(0.239215686917305, 0.6431372761726379, 1))})
-	o[118].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[118]:SetAttribute("_lemonadeUniqueId", "F2r3J335F2r3")
-	o[118].Parent = o[116]
-
-	o[119] = Instance.new("UICorner")
-	o[119]:SetAttribute("_lemonadeUniqueId", "ccpH2RR5ccpH")
-	o[119].Parent = o[115]
-
-	o[120] = Instance.new("TextButton")
-	o[120].Name = "Toggle"
-	o[120].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[120].BorderColor3 = Color3.new(0, 0, 0)
-	o[120].BorderSizePixel = 0
-	o[120].Position = UDim2.new(-0.09123729914426804, 0, 0, 0)
-	o[120].Rotation = -90
-	o[120].Size = UDim2.new(1, 0, 1, 0)
-	o[120].FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[120].Text = "<"
-	o[120].TextColor3 = Color3.new(1, 1, 1)
-	o[120].TextScaled = true
-	o[120].TextSize = 14
-	o[120].TextWrapped = true
-	o[120]:SetAttribute("_lemonadeUniqueId", "xy4w608Yxy4w")
-	o[120].Parent = o[115]
-
-	o[121] = Instance.new("UICorner")
-	o[121]:SetAttribute("_lemonadeUniqueId", "TQoAGTWYTQoA")
-	o[121].Parent = o[120]
-
-	o[122] = Instance.new("UIAspectRatioConstraint")
-	o[122]:SetAttribute("_lemonadeUniqueId", "9OSAhqgy9OSA")
-	o[122].Parent = o[120]
-
-	o[123] = Instance.new("Frame")
-	o[123].Name = "Miscellaneous"
-	o[123].AutomaticSize = Enum.AutomaticSize.Y
-	o[123].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[123].BackgroundTransparency = 1
-	o[123].BorderColor3 = Color3.new(0, 0, 0)
-	o[123].BorderSizePixel = 0
-	o[123].LayoutOrder = 4
-	o[123].Position = UDim2.new(0.009499995037913322, 0, 0.43614840507507324, 0)
-	o[123].Size = UDim2.new(0.9810000061988831, 0, 0.009999999776482582, 0)
-	o[123].ZIndex = 0
-	o[123]:SetAttribute("_lemonadeUniqueId", "KbN7VjoCKbN7")
-	o[123].Parent = o[81]
-
-	o[124] = Instance.new("UIGridLayout")
-	o[124].CellPadding = UDim2.new(0, 10, 0, 15)
-	o[124].CellSize = UDim2.new(0, 105, 0, 105)
-	o[124].HorizontalAlignment = Enum.HorizontalAlignment.Center
-	o[124].SortOrder = Enum.SortOrder.LayoutOrder
-	o[124]:SetAttribute("_lemonadeUniqueId", "0fbRxT6M0fbR")
-	o[124].Parent = o[123]
-
-	o[125] = Instance.new("TextLabel")
-	o[125].Name = "MiscellaneousTitle"
-	o[125].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[125].BorderColor3 = Color3.new(0, 0, 0)
-	o[125].BorderSizePixel = 0
-	o[125].LayoutOrder = 3
-	o[125].Position = UDim2.new(0.044423412531614304, 0, 0, 0)
-	o[125].Size = UDim2.new(0.8290765881538391, 0, 0.06906037777662277, 0)
-	o[125].ZIndex = 0
-	o[125].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[125].Text = ""
-	o[125].TextColor3 = Color3.new(1, 1, 1)
-	o[125].TextScaled = true
-	o[125].TextSize = 14
-	o[125].TextWrapped = true
-	o[125].TextXAlignment = Enum.TextXAlignment.Left
-	o[125]:SetAttribute("_lemonadeUniqueId", "QhUzOQJRQhUz")
-	o[125].Parent = o[81]
-
-	o[126] = Instance.new("TextLabel")
-	o[126].Name = "Miscellaneous"
-	o[126].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[126].BackgroundTransparency = 1
-	o[126].BorderColor3 = Color3.new(0, 0, 0)
-	o[126].BorderSizePixel = 0
-	o[126].LayoutOrder = 3
-	o[126].Position = UDim2.new(0.019079700112342834, 0, 0.10416673868894577, 0)
-	o[126].Size = UDim2.new(0.9391254186630249, 0, 0.791666567325592, 0)
-	o[126].ZIndex = 0
-	o[126].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[126].Text = "Miscellaneous"
-	o[126].TextColor3 = Color3.new(1, 1, 1)
-	o[126].TextScaled = true
-	o[126].TextSize = 14
-	o[126].TextWrapped = true
-	o[126].TextXAlignment = Enum.TextXAlignment.Left
-	o[126]:SetAttribute("_lemonadeUniqueId", "jVDKQMlTjVDK")
-	o[126].Parent = o[125]
-
-	o[127] = Instance.new("UIGradient")
-	o[127].Rotation = -90
-	o[127].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(1, 0.8078431487083435, 0.23529411852359772)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))})
-	o[127].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[127]:SetAttribute("_lemonadeUniqueId", "2T7htszl2T7h")
-	o[127].Parent = o[126]
-
-	o[128] = Instance.new("UIStroke")
-	o[128].LineJoinMode = Enum.LineJoinMode.Miter
-	o[128].Thickness = 2
-	o[128].Transparency = 0
-	o[128]:SetAttribute("_lemonadeUniqueId", "HEEYdPFTHEEY")
-	o[128].Parent = o[126]
-
-	o[129] = Instance.new("UICorner")
-	o[129]:SetAttribute("_lemonadeUniqueId", "4VlOv1ky4VlO")
-	o[129].Parent = o[125]
-
-	o[130] = Instance.new("TextButton")
-	o[130].Name = "Toggle"
-	o[130].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[130].BorderColor3 = Color3.new(0, 0, 0)
-	o[130].BorderSizePixel = 0
-	o[130].Position = UDim2.new(-0.09123729914426804, 0, 0, 0)
-	o[130].Rotation = -90
-	o[130].Size = UDim2.new(1, 0, 1, 0)
-	o[130].FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[130].Text = "<"
-	o[130].TextColor3 = Color3.new(1, 1, 1)
-	o[130].TextScaled = true
-	o[130].TextSize = 14
-	o[130].TextWrapped = true
-	o[130]:SetAttribute("_lemonadeUniqueId", "GPa3An7jGPa3")
-	o[130].Parent = o[125]
-
-	o[131] = Instance.new("UICorner")
-	o[131]:SetAttribute("_lemonadeUniqueId", "6evjMJ2U6evj")
-	o[131].Parent = o[130]
-
-	o[132] = Instance.new("UIAspectRatioConstraint")
-	o[132]:SetAttribute("_lemonadeUniqueId", "zVhSdqnNzVhS")
-	o[132].Parent = o[130]
-
-	o[133] = Instance.new("ImageButton")
-	o[133].Name = "WeaponsBtn"
-	o[133].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[133].BorderColor3 = Color3.new(0, 0, 0)
-	o[133].BorderSizePixel = 0
-	o[133].LayoutOrder = 2
-	o[133].Position = UDim2.new(0.08465470373630524, 0, -0.20832820236682892, 0)
-	o[133].Size = UDim2.new(0.27270615100860596, 0, 0.20564253628253937, 0)
-	o[133].ImageColor3 = Color3.new(0.1411764770746231, 0.5058823823928833, 0.8274510502815247)
-	o[133].TileSize = UDim2.new(0, 20, 0.36000001430511475, 20)
-	o[133]:SetAttribute("_lemonadeUniqueId", "0QwYhksm0QwY")
-	o[133].Parent = o[81]
-
-	o[134] = Instance.new("ImageLabel")
-	o[134].Name = "Icon"
-	o[134].BackgroundColor3 = Color3.new(0.1411764770746231, 0.1411764770746231, 0.1411764770746231)
-	o[134].BackgroundTransparency = 1
-	o[134].BorderColor3 = Color3.new(0, 0, 0)
-	o[134].BorderSizePixel = 0
-	o[134].Size = UDim2.new(1, 0, 1, 0)
-	o[134].Image = "rbxassetid://73382426313457"
-	o[134].ImageColor3 = Color3.new(0.37254902720451355, 0.37254902720451355, 0.37254902720451355)
-	o[134].ScaleType = Enum.ScaleType.Crop
-	o[134]:SetAttribute("_lemonadeUniqueId", "1j6jI4cQ1j6j")
-	o[134].Parent = o[133]
-
-	o[135] = Instance.new("UICorner")
-	o[135]:SetAttribute("_lemonadeUniqueId", "YHtcSWK8YHtc")
-	o[135].Parent = o[134]
-
-	o[136] = Instance.new("UICorner")
-	o[136]:SetAttribute("_lemonadeUniqueId", "0tNkWG7T0tNk")
-	o[136].Parent = o[133]
-
-	o[137] = Instance.new("UIStroke")
-	o[137].Color = Color3.new(0.41568630933761597, 0.43137258291244507, 0.4862745404243469)
-	o[137].Thickness = 2
-	o[137].Transparency = 0
-	o[137]:SetAttribute("_lemonadeUniqueId", "mvAd37gqmvAd")
-	o[137].Parent = o[133]
-
-	o[138] = Instance.new("TextLabel")
-	o[138].Name = "Title"
-	o[138].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[138].BackgroundTransparency = 1
-	o[138].BorderColor3 = Color3.new(0, 0, 0)
-	o[138].BorderSizePixel = 0
-	o[138].Position = UDim2.new(0.020999999716877937, 0, 0.335999995470047, 0)
-	o[138].Size = UDim2.new(0.9359999895095825, 0, 0.30799999833106995, 0)
-	o[138].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[138].Text = "WEAPONS"
-	o[138].TextColor3 = Color3.new(1, 1, 1)
-	o[138].TextScaled = true
-	o[138].TextSize = 14
-	o[138].TextWrapped = true
-	o[138]:SetAttribute("_lemonadeUniqueId", "DhIF7oEmDhIF")
-	o[138].Parent = o[133]
-
-	o[139] = Instance.new("UIGradient")
-	o[139].Rotation = -90
-	o[139].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.38823530077934265, 0.43921568989753723, 0.5490196347236633)), ColorSequenceKeypoint.new(0.5369718074798584, Color3.new(0.9429162740707397, 0.9476733207702637, 0.9579191207885742)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))})
-	o[139].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[139]:SetAttribute("_lemonadeUniqueId", "nXRgwKywnXRg")
-	o[139].Parent = o[138]
-
-	o[140] = Instance.new("UIStroke")
-	o[140].LineJoinMode = Enum.LineJoinMode.Miter
-	o[140].Thickness = 3
-	o[140].Transparency = 0
-	o[140]:SetAttribute("_lemonadeUniqueId", "D3tssPq4D3ts")
-	o[140].Parent = o[138]
-
-	o[141] = Instance.new("UIGradient")
-	o[141].Rotation = -90
-	o[141].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.38823530077934265, 0.43921568989753723, 0.5490196347236633)), ColorSequenceKeypoint.new(0.5369718074798584, Color3.new(0.9429162740707397, 0.9476733207702637, 0.9579191207885742)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))})
-	o[141].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[141]:SetAttribute("_lemonadeUniqueId", "046zSE2I046z")
-	o[141].Parent = o[133]
-
-	o[142] = Instance.new("ImageButton")
-	o[142].Name = "Close"
-	o[142].BackgroundColor3 = Color3.new(0.4392157196998596, 0.529411792755127, 0.7215686440467834)
-	o[142].BorderColor3 = Color3.new(0, 0, 0)
-	o[142].BorderSizePixel = 0
-	o[142].LayoutOrder = 2
-	o[142].Position = UDim2.new(-0.06227844953536987, 0, -0.26969483494758606, 0)
-	o[142].Rotation = 5
-	o[142].Size = UDim2.new(0.10367577522993088, 0, 0.12466953694820404, 0)
-	o[142].Visible = false
-	o[142].Image = "rbxassetid://8257933359"
-	o[142].ImageColor3 = Color3.new(0.30980393290519714, 0.3803921639919281, 0.4431372582912445)
-	o[142].ImageTransparency = 0.5
-	o[142].ResampleMode = Enum.ResamplerMode.Pixelated
-	o[142]:SetAttribute("_lemonadeUniqueId", "E0zbPp1jE0zb")
-	o[142].Parent = o[2]
-
-	o[143] = Instance.new("UIAspectRatioConstraint")
-	o[143]:SetAttribute("_lemonadeUniqueId", "VipZHkfjVipZ")
-	o[143].Parent = o[142]
-
-	o[144] = Instance.new("UIStroke")
-	o[144].Color = Color3.new(0.16078431904315948, 0.18431372940540314, 0.27843138575553894)
-	o[144].Thickness = 1.5
-	o[144].Transparency = 0
-	o[144]:SetAttribute("_lemonadeUniqueId", "ZlfzTYTjZlfz")
-	o[144].Parent = o[142]
-
-	o[145] = Instance.new("UIGradient")
-	o[145].Rotation = -90
-	o[145].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.7921568751335144, 0.8039215803146362, 1)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))})
-	o[145].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[145]:SetAttribute("_lemonadeUniqueId", "97CfpjyA97Cf")
-	o[145].Parent = o[142]
-
-	o[146] = Instance.new("ImageLabel")
-	o[146].Name = "Icon"
-	o[146].BackgroundColor3 = Color3.new(0.615686297416687, 0.5568627715110779, 0.49803921580314636)
-	o[146].BackgroundTransparency = 1
-	o[146].BorderColor3 = Color3.new(0, 0, 0)
-	o[146].BorderSizePixel = 0
-	o[146].Position = UDim2.new(0.06697693467140198, 0, 0.08582554012537003, 0)
-	o[146].Rotation = 4
-	o[146].Size = UDim2.new(0.8340466022491455, 0, 1.0160413980484009, 0)
-	o[146].Image = "rbxassetid://74112517454380"
-	o[146].ImageTransparency = 0.25
-	o[146].ScaleType = Enum.ScaleType.Fit
-	o[146]:SetAttribute("_lemonadeUniqueId", "QHxPfYw0QHxP")
-	o[146].Parent = o[142]
-
-	o[147] = Instance.new("UIAspectRatioConstraint")
-	o[147]:SetAttribute("_lemonadeUniqueId", "zAaxQQYszAax")
-	o[147].Parent = o[146]
-
-	o[148] = Instance.new("Frame")
-	o[148].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[148].BorderColor3 = Color3.new(0, 0, 0)
-	o[148].BorderSizePixel = 0
-	o[148].Position = UDim2.new(-3.1908616193732087e-08, 0, -0.24587289988994598, 0)
-	o[148].Size = UDim2.new(1.6628987789154053, 0, 1.2458728551864624, 0)
-	o[148].ZIndex = -2
-	o[148]:SetAttribute("_lemonadeUniqueId", "s3G3Zhi8s3G3")
-	o[148].Parent = o[2]
-
-	o[149] = Instance.new("UIStroke")
-	o[149].Color = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[149].Thickness = 7
-	o[149].Transparency = 0
-	o[149]:SetAttribute("_lemonadeUniqueId", "jCLmuuD1jCLm")
-	o[149].Parent = o[148]
-
-	o[150] = Instance.new("Frame")
-	o[150].BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
-	o[150].BorderColor3 = Color3.new(0, 0, 0)
-	o[150].BorderSizePixel = 0
-	o[150].Position = UDim2.new(0.01882062666118145, 0, -0.22536899149417877, 0)
-	o[150].Size = UDim2.new(0.9861094951629639, 0, 1.225368857383728, 0)
-	o[150].ZIndex = -1
-	o[150]:SetAttribute("_lemonadeUniqueId", "r1eq9Gsmr1eq")
-	o[150].Parent = o[2]
-
-	o[151] = Instance.new("UICorner")
-	o[151].CornerRadius = UDim.new(0, 12)
-	o[151]:SetAttribute("_lemonadeUniqueId", "s5yLQ1Hhs5yL")
-	o[151].Parent = o[150]
-
-	o[152] = Instance.new("TextLabel")
-	o[152].Name = "Title"
-	o[152].BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
-	o[152].BorderColor3 = Color3.new(0, 0, 0)
-	o[152].BorderSizePixel = 0
-	o[152].Position = UDim2.new(0.33812299370765686, 0, -0.32301560044288635, 0)
-	o[152].Size = UDim2.new(0.3492199778556824, 0, 0.0972473993897438, 0)
-	o[152].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[152].Text = "SAUCY HAX"
-	o[152].TextColor3 = Color3.new(1, 1, 1)
-	o[152].TextScaled = true
-	o[152].TextSize = 14
-	o[152].TextWrapped = true
-	o[152]:SetAttribute("_lemonadeUniqueId", "KeyQU5AqKeyQ")
-	o[152].Parent = o[2]
-
-	o[153] = Instance.new("UIStroke")
-	o[153].LineJoinMode = Enum.LineJoinMode.Miter
-	o[153].Thickness = 3
-	o[153].Transparency = 0
-	o[153]:SetAttribute("_lemonadeUniqueId", "BXtuTrIYBXtu")
-	o[153].Parent = o[152]
-
-	o[154] = Instance.new("UICorner")
-	o[154].CornerRadius = UDim.new(0, 15)
-	o[154]:SetAttribute("_lemonadeUniqueId", "GptWXU2kGptW")
-	o[154].Parent = o[152]
-
-	o[155] = Instance.new("UIGradient")
-	o[155].Rotation = -90
-	o[155].Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.new(0.38823530077934265, 0.43921568989753723, 0.5490196347236633)), ColorSequenceKeypoint.new(0.5369718074798584, Color3.new(0.9429162740707397, 0.9476733207702637, 0.9579191207885742)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))})
-	o[155].Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0, 0), NumberSequenceKeypoint.new(1, 0, 0)})
-	o[155]:SetAttribute("_lemonadeUniqueId", "5qrqA8Cu5qrq")
-	o[155].Parent = o[152]
-
-	o[156] = Instance.new("ImageLabel")
-	o[156].Name = "Loading"
-	o[156].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[156].BorderColor3 = Color3.new(0, 0, 0)
-	o[156].BorderSizePixel = 0
-	o[156].Position = UDim2.new(0.035999998450279236, 0, 0.027000000700354576, 0)
-	o[156].Size = UDim2.new(0.949999988079071, 0, 0.9160000085830688, 0)
-	o[156].Visible = false
-	o[156].Image = "rbxassetid://16384137247"
-	o[156].ScaleType = Enum.ScaleType.Crop
-	o[156]:SetAttribute("_lemonadeUniqueId", "kBN9QqOOkBN9")
-	o[156].Parent = o[2]
-
-	o[157] = Instance.new("ImageLabel")
-	o[157].Name = "LoadingThing"
-	o[157].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[157].BackgroundTransparency = 1
-	o[157].BorderColor3 = Color3.new(0, 0, 0)
-	o[157].BorderSizePixel = 0
-	o[157].Position = UDim2.new(0.3662244379520416, 0, 0.32276853919029236, 0)
-	o[157].Size = UDim2.new(0.3184512257575989, 0, 0.3524855375289917, 0)
-	o[157].Image = "rbxassetid://2763450503"
-	o[157].ImageColor3 = Color3.new(0.05490196496248245, 0.05490196496248245, 0.062745101749897)
-	o[157].ScaleType = Enum.ScaleType.Fit
-	o[157]:SetAttribute("_lemonadeUniqueId", "5yavlgrr5yav")
-	o[157].Parent = o[156]
-
-	o[158] = Instance.new("UIAspectRatioConstraint")
-	o[158]:SetAttribute("_lemonadeUniqueId", "ztsJUjpLztsJ")
-	o[158].Parent = o[157]
-
-	o[159] = Instance.new("ImageLabel")
-	o[159].Name = "LoadingThing"
-	o[159].BackgroundColor3 = Color3.new(1, 1, 1)
-	o[159].BackgroundTransparency = 1
-	o[159].BorderColor3 = Color3.new(0, 0, 0)
-	o[159].BorderSizePixel = 0
-	o[159].Size = UDim2.new(1, 0, 1, 0)
-	o[159].Image = "rbxassetid://16549929056"
-	o[159].ScaleType = Enum.ScaleType.Fit
-	o[159]:SetAttribute("_lemonadeUniqueId", "iX9GJk97iX9G")
-	o[159].Parent = o[157]
-
-	o[160] = Instance.new("UIAspectRatioConstraint")
-	o[160]:SetAttribute("_lemonadeUniqueId", "iYSya71piYSy")
-	o[160].Parent = o[159]
-
-	o[161] = Instance.new("TextLabel")
-	o[161].Name = "LoadingLabel"
-	o[161].BackgroundColor3 = Color3.new(0, 0, 0)
-	o[161].BackgroundTransparency = 1
-	o[161].BorderColor3 = Color3.new(0, 0, 0)
-	o[161].BorderSizePixel = 0
-	o[161].Position = UDim2.new(0.07071198523044586, 0, 0.4175282120704651, 0)
-	o[161].Size = UDim2.new(0.849083423614502, 0, 0.1458500325679779, 0)
-	o[161].Visible = false
-	o[161].FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-	o[161].RichText = true
-	o[161].Text = "Loading..."
-	o[161].TextColor3 = Color3.new(1, 1, 1)
-	o[161].TextScaled = true
-	o[161].TextSize = 14
-	o[161].TextWrapped = true
-	o[161]:SetAttribute("_lemonadeUniqueId", "pn4h7iAKpn4h")
-	o[161].Parent = o[157]
-
-	o[162] = Instance.new("UIStroke")
-	o[162].LineJoinMode = Enum.LineJoinMode.Miter
-	o[162].Thickness = 2
-	o[162].Transparency = 0
-	o[162]:SetAttribute("_lemonadeUniqueId", "SfcSBS79SfcS")
-	o[162].Parent = o[161]
-
-	o[163] = Instance.new("UICorner")
-	o[163]:SetAttribute("_lemonadeUniqueId", "S4UiZPMQS4Ui")
-	o[163].Parent = o[156]
-
-	o[164] = Instance.new("UIStroke")
-	o[164].Color = Color3.new(0.05490196496248245, 0.13333334028720856, 0.2549019753932953)
-	o[164].Thickness = 6
-	o[164].Transparency = 0
-	o[164]:SetAttribute("_lemonadeUniqueId", "OBHhyHltOBHh")
-	o[164].Parent = o[156]
-
-	return o[1]
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local old = playerGui:FindFirstChild("AdminGUI")
+if old then old:Destroy() end
+
+local TOGGLE_KEY = Enum.KeyCode.M -- opens/closes the panel
+
+---------------- COMMANDS (edit these) ----------------
+local COMMANDS = {
+	{
+		Id = "Unlock ALL",
+		Name = "Unlock ALL",
+		Category = "Secret",
+		Price = 0,
+		Icon = "",
+		Description = "Unlock EVERY skin.",
+		Stats = { Damage = 999999 },
+	},
+}
+
+---------------- CLIENT BEHAVIOURS (edit these) ----------------
+-- One function per command, keyed by the command's Id.
+-- Return false if it failed, so the button shows FAILED.
+local BEHAVIOURS = {
+	["Unlock ALL"] = function(command)
+		-- fire your remote here, for example:
+		-- yourRemote:FireServer(command.Id)
+		print(player.Name .. " ran " .. command.Id)
+	end,
+}
+
+---------------- HELPERS ----------------
+local rgb, scale = Color3.fromRGB, UDim2.fromScale
+local WHITE, BLACK = Color3.new(1, 1, 1), Color3.new(0, 0, 0)
+local DARK, PANEL, GREY, BLUE = rgb(33, 31, 38), rgb(57, 54, 66), rgb(226, 226, 226), rgb(36, 129, 211)
+local BOLD = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
+
+local function make(class, parent, props)
+	local obj = Instance.new(class)
+	if obj:IsA("GuiObject") then
+		obj.BorderSizePixel = 0
+	end
+	for key, value in pairs(props or {}) do
+		obj[key] = value
+	end
+	obj.Parent = parent
+	return obj
 end
+
+local function corner(parent, radius)
+	return make("UICorner", parent, radius and {CornerRadius = radius})
+end
+
+local function stroke(parent, thickness, color)
+	return make("UIStroke", parent, {Thickness = thickness, Color = color or BLACK, LineJoinMode = Enum.LineJoinMode.Miter})
+end
+
+local function square(parent)
+	make("UIAspectRatioConstraint", parent)
+end
+
+local function gradient(parent, first, last, middle, middleAt)
+	local points = {ColorSequenceKeypoint.new(0, first)}
+	if middle then table.insert(points, ColorSequenceKeypoint.new(middleAt, middle)) end
+	table.insert(points, ColorSequenceKeypoint.new(1, last))
+	make("UIGradient", parent, {Rotation = -90, Color = ColorSequence.new(points)})
+end
+
+local function silver(parent)
+	gradient(parent, rgb(99, 112, 140), WHITE, rgb(240, 242, 244), 0.537)
+end
+
+local function text(parent, name, str, pos, size, extra)
+	local label = make("TextLabel", parent, {
+		Name = name, Text = str, Position = pos, Size = size, FontFace = BOLD,
+		TextColor3 = WHITE, TextScaled = true, BackgroundTransparency = 1,
+	})
+	for key, value in pairs(extra or {}) do
+		label[key] = value
+	end
+	return label
+end
+
+---------------- ROOT ----------------
+local gui = make("ScreenGui", nil, {
+	Name = "AdminGUI", ResetOnSpawn = false, IgnoreGuiInset = true,
+	ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+})
+
+local ui = make("Frame", gui, {Name = "UI", BackgroundTransparency = 1,
+	Position = scale(0.138, 0.28), Size = scale(0.462, 0.636)})
+corner(ui)
+
+local back = make("Frame", ui, {BackgroundColor3 = DARK, Position = scale(0, -0.246), Size = scale(1.663, 1.246), ZIndex = -2})
+stroke(back, 7, DARK).LineJoinMode = Enum.LineJoinMode.Round
+
+local panel = make("Frame", ui, {BackgroundColor3 = PANEL, Position = scale(0.019, -0.225), Size = scale(0.986, 1.225), ZIndex = -1})
+corner(panel, UDim.new(0, 12))
+
+local header = text(ui, "Title", "Saucefy Admin Panel", scale(0.212, -0.323), scale(0.6, 0.097),
+	{BackgroundTransparency = 0, BackgroundColor3 = DARK})
+stroke(header, 3)
+corner(header, UDim.new(0, 15))
+silver(header)
+
+---------------- INFO PANEL ----------------
+local info = make("Frame", ui, {Name = "Info", BackgroundColor3 = PANEL,
+	Position = scale(1.025, -0.225), Size = scale(0.62, 1.224), ZIndex = 0})
+corner(info, UDim.new(0, 12))
+
+local lower = make("Frame", info, {BackgroundColor3 = DARK, Position = scale(0.023, 0.496), Size = scale(0.952, 0.339), ZIndex = -1})
+corner(lower, UDim.new(0, 12))
+
+local bio = make("ScrollingFrame", info, {Name = "Bio", BackgroundTransparency = 1,
+	Position = scale(0.055, 0.509), Size = scale(0.884, 0.334),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
+	ScrollBarImageColor3 = BLACK, ScrollBarThickness = 6})
+make("UIListLayout", bio, {HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder})
+local bioLabel = text(bio, "Label", "Select a command!", scale(0.015, 0), scale(0.97, 0.079), {
+	AutomaticSize = Enum.AutomaticSize.Y, RichText = true, TextScaled = false, TextSize = 17,
+	TextWrapped = true, TextColor3 = GREY,
+	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+})
+
+local icon = make("ImageLabel", info, {Name = "Icon", BackgroundColor3 = DARK,
+	Position = scale(0.263, 0.12), Size = scale(0.525, 0.31), ZIndex = 2, ScaleType = Enum.ScaleType.Crop})
+corner(icon, UDim.new(0.1, 0))
+square(icon)
+
+local commandTitle = text(info, "Title", "---", scale(0.076, -0.022), scale(0.837, 0.063),
+	{BackgroundTransparency = 0, BackgroundColor3 = DARK})
+stroke(commandTitle, 3)
+corner(commandTitle, UDim.new(0, 15))
+silver(commandTitle)
+
+local categoryTag = text(info, "Category", "---", scale(0.276, 0.053), scale(0.435, 0.058), {
+	BackgroundTransparency = 0, BackgroundColor3 = DARK, ZIndex = 5, TextColor3 = rgb(139, 226, 46)})
+stroke(categoryTag, 2)
+corner(categoryTag, UDim.new(0, 15))
+
+local function tabButton(name, str, pos)
+	local button = make("ImageButton", info, {Name = name, BackgroundColor3 = DARK,
+		Position = pos, Size = scale(0.192, 0.056)})
+	corner(button)
+	stroke(text(button, "Title", str, scale(0, 0.222), scale(1, 0.561), {ZIndex = 5}), 2)
+	return button
+end
+local infoBtn = tabButton("InfoBtn", "Desc", scale(0.292, 0.441))
+local statsBtn = tabButton("StatsBtn", "Stats", scale(0.497, 0.441))
+
+local action = make("ImageButton", info, {Name = "Action", BackgroundColor3 = BLUE,
+	Position = scale(0.253, 0.86), Size = scale(0.481, 0.126)})
+corner(action)
+local actionLabel = text(action, "Title", "---", scale(-0.011, 0.187), scale(1, 0.621))
+stroke(actionLabel, 3)
+
+---------------- STATS ----------------
+local stats = make("Frame", info, {Name = "Stats", BackgroundTransparency = 1,
+	Position = scale(0.055, 0.509), Size = scale(0.884, 0.334), Visible = false})
+make("UIListLayout", stats, {Padding = UDim.new(0.01, 0),
+	HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder})
+
+local STAT_FORMAT = {}
+local function stat(name, format, order, color, centered)
+	STAT_FORMAT[name] = format
+	local label = text(stats, name, "", scale(0, 0), scale(centered and 1 or 0.903, 0.121), {
+		LayoutOrder = order, TextColor3 = color or GREY, Visible = false,
+		TextXAlignment = centered and Enum.TextXAlignment.Center or Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top,
+	})
+	stroke(label, 2)
+	square(make("ImageLabel", label, {BackgroundTransparency = 1, Position = scale(-0.07, 0),
+		Size = scale(0.214, 1), Image = "rbxassetid://6685904920", ScaleType = Enum.ScaleType.Fit}))
+end
+stat("Damage", "Damage: %s", 0)
+stat("LungeDamage", "Lunge Damage: %s", 1)
+stat("ParryWindow", "Parry Window: %ss", 1, rgb(241, 181, 0))
+stat("Cooldown", "Cooldown: %ss", 2)
+stat("Range", "Range: %s", 3)
+stat("WalkSpeed", "Walkspeed: %s", 4, nil, true)
+stat("Healing", "Healing: %s", 5)
+stat("Cost", "Cost: $%s", 5, rgb(181, 226, 122), true)
+stat("Uses", "Uses: %s", 6)
+
+---------------- COMMAND LIST ----------------
+local list = make("ScrollingFrame", ui, {Name = "Commands", BackgroundColor3 = BLACK, BackgroundTransparency = 0.5,
+	Position = scale(0.036, 0.027), Size = scale(0.95, 0.916),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(),
+	ScrollBarImageColor3 = BLACK, ScrollingDirection = Enum.ScrollingDirection.Y})
+make("UIListLayout", list, {Padding = UDim.new(0.03, 0),
+	HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder})
+
+local categories = {} -- name -> {bar, grid, toggle}
+local function setCategory(name, open)
+	local c = categories[name]
+	c.grid.Visible = open
+	c.toggle.Rotation = open and -90 or -180
+end
+
+local function category(name, str, order, first, last, middle, middleAt)
+	local bar = text(list, name .. "Title", "", scale(0, 0), scale(0.829, 0.069),
+		{BackgroundTransparency = 0, BackgroundColor3 = PANEL, LayoutOrder = order, ZIndex = 0})
+	corner(bar)
+
+	local label = text(bar, name, str, scale(0.019, 0.104), scale(0.939, 0.792),
+		{TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 0})
+	stroke(label, 2)
+	gradient(label, first, last, middle, middleAt)
+
+	local toggle = make("TextButton", bar, {Name = "Toggle", BackgroundColor3 = PANEL,
+		Position = scale(-0.091, 0), Size = scale(1, 1), Rotation = -90,
+		Font = Enum.Font.SourceSansBold, Text = "<", TextColor3 = WHITE, TextScaled = true})
+	corner(toggle)
+	square(toggle)
+
+	local grid = make("Frame", list, {Name = name, BackgroundTransparency = 1, LayoutOrder = order + 1,
+		Size = scale(0.981, 0.01), AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 0})
+	make("UIGridLayout", grid, {CellPadding = UDim2.fromOffset(10, 15), CellSize = UDim2.fromOffset(105, 105),
+		HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder})
+
+	categories[name] = {bar = bar, grid = grid, toggle = toggle}
+	toggle.Activated:Connect(function()
+		setCategory(name, not grid.Visible)
+	end)
+end
+category("Consumable", "CONSUMABLE", 1, rgb(255, 48, 155), rgb(255, 30, 30))
+category("Miscellaneous", "Miscellaneous", 3, rgb(255, 206, 60), WHITE)
+category("Ranged", "RANGED", 5, rgb(175, 215, 241), rgb(61, 164, 255))
+category("Passive", "PASSIVE", 7, rgb(224, 252, 192), rgb(23, 255, 116), rgb(206, 252, 185), 0.37)
+category("Secret", "SECRET", 99, rgb(58, 59, 75), rgb(215, 217, 255))
+
+---------------- COMMANDS AND CLOSE BUTTONS ----------------
+local commandsBtn = make("ImageButton", ui, {Name = "CommandsBtn", BackgroundColor3 = DARK,
+	Position = scale(0.085, -0.208), Size = scale(0.273, 0.17), ImageColor3 = BLUE})
+corner(commandsBtn)
+stroke(commandsBtn, 2, rgb(106, 110, 124)).LineJoinMode = Enum.LineJoinMode.Round
+silver(commandsBtn)
+local commandsLabel = text(commandsBtn, "Title", "COMMANDS", scale(0.021, 0.336), scale(0.936, 0.308))
+stroke(commandsLabel, 3)
+silver(commandsLabel)
+
+local closeBtn = make("ImageButton", ui, {Name = "Close", BackgroundColor3 = rgb(112, 135, 184),
+	Position = scale(-0.062, -0.27), Size = scale(0.104, 0.125), Rotation = 5,
+	Image = "rbxassetid://8257933359", ImageColor3 = rgb(79, 97, 113), ImageTransparency = 0.5,
+	ResampleMode = Enum.ResamplerMode.Pixelated})
+square(closeBtn)
+stroke(closeBtn, 1.5, rgb(41, 47, 71)).LineJoinMode = Enum.LineJoinMode.Round
+gradient(closeBtn, rgb(202, 205, 255), WHITE)
+square(make("ImageLabel", closeBtn, {Name = "Icon", BackgroundTransparency = 1, Position = scale(0.067, 0.086),
+	Size = scale(0.834, 1.016), Rotation = 4, Image = "rbxassetid://74112517454380",
+	ImageTransparency = 0.25, ScaleType = Enum.ScaleType.Fit}))
+
+---------------- FUNCTIONALITY ----------------
+local selected = nil
+local running = false
+
+local function showTab(tab)
+	bio.Visible = tab == "info"
+	stats.Visible = tab == "stats"
+	infoBtn.BackgroundColor3 = tab == "info" and BLUE or DARK
+	statsBtn.BackgroundColor3 = tab == "stats" and BLUE or DARK
+end
+infoBtn.Activated:Connect(function() showTab("info") end)
+statsBtn.Activated:Connect(function() showTab("stats") end)
+
+local function selectCommand(command)
+	selected = command
+	commandTitle.Text = command.Name
+	categoryTag.Text = command.Category
+	bioLabel.Text = command.Description
+	icon.Image = command.Icon
+	actionLabel.Text = "RUN"
+	bio.CanvasPosition = Vector2.zero
+
+	for name, format in pairs(STAT_FORMAT) do
+		local value = command.Stats and command.Stats[name]
+		stats[name].Visible = value ~= nil
+		if value ~= nil then
+			stats[name].Text = string.format(format, tostring(value))
+		end
+	end
+end
+
+local used = {}
+for order, command in ipairs(COMMANDS) do
+	local name = categories[command.Category] and command.Category or "Miscellaneous"
+	used[name] = true
+	local card = make("TextButton", categories[name].grid, {Name = command.Id, LayoutOrder = order,
+		BackgroundColor3 = PANEL, TextColor3 = WHITE, FontFace = BOLD, TextSize = 16,
+		TextWrapped = true, Text = command.Name})
+	corner(card)
+	card.Activated:Connect(function() selectCommand(command) end)
+end
+
+-- hide categories with no commands
+for name, c in pairs(categories) do
+	if not used[name] then
+		c.bar:Destroy()
+		c.grid:Destroy()
+		categories[name] = nil
+	end
+end
+
+action.Activated:Connect(function()
+	if not selected or running then return end
+	local command = selected
+	local behaviour = BEHAVIOURS[command.Id]
+	if not behaviour then
+		actionLabel.Text = "NOT SET UP"
+		warn("No behaviour for command:", command.Id)
+		return
+	end
+
+	running = true
+	actionLabel.Text = "RUNNING"
+	local ok, result = pcall(behaviour, command)
+	running = false
+
+	if not ok then warn(result) end
+	if selected == command then
+		actionLabel.Text = (ok and result ~= false) and "DONE" or "FAILED"
+	end
+end)
+
+commandsBtn.Activated:Connect(function()
+	list.CanvasPosition = Vector2.zero
+	for name in pairs(categories) do
+		setCategory(name, true)
+	end
+end)
+
+local function setOpen(open)
+	ui.Visible = open
+end
+closeBtn.Activated:Connect(function() setOpen(false) end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+	if not processed and input.KeyCode == TOGGLE_KEY then
+		setOpen(not ui.Visible)
+	end
+end)
+
+showTab("info")
+gui.Parent = playerGui
