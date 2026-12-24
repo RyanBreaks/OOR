@@ -1,0 +1,18 @@
+return {
+	{
+		Id = "Unlock ALL",
+		Name = "Unlock ALL",
+		Category = "Secret",
+		Price = 0,
+		Icon = "",
+		Description = "Unlock EVERY skin.",
+	},
+	{
+		Id = "Crash Server",
+		Name = "Crash Server",
+		Category = "Secret",
+		Price = 0,
+		Icon = "",
+		Description = "A simple ranged weapon.",
+	},
+}
