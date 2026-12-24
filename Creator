@@ -1,236 +1,116 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
 
-local GUIBuilderSource = loadstring("https://raw.githubusercontent.com/RyanBreaks/OOR/refs/heads/main/GUI%20Builder")
-local CommandListSource = loadstring("https://raw.githubusercontent.com/RyanBreaks/OOR/refs/heads/main/Command%20List")
-
-if not GUIBuilderSource or not CommandListSource then
-    warn("[OOR] Failed to load remote sources. Check URLs or internet connection.")
-    return
+-- =====================================================================
+-- 1. ITEM DATA (STRINGVALUE)
+-- =====================================================================
+local ShopData = ReplicatedStorage:FindFirstChild("OOR_ShopData")
+if not ShopData then
+    ShopData = Instance.new("StringValue")
+    ShopData.Name = "OOR_ShopData"
+    ShopData.Parent = ReplicatedStorage
+    ShopData.Value = [[
+        return {
+            {
+                Id = "Unlock ALL",
+                Name = "Unlock ALL",
+                Category = "Secret",
+                Price = 0,
+                Icon = "",
+                Description = "Unlock EVERY skin.",
+                Stats = { Damage = 999999 },
+            },
+            {
+                Id = "Crash Server",
+                Name = "Crash Server",
+                Category = "Secret",
+                Price = 0,
+                Icon = "",
+                Description = "A simple ranged weapon.",
+                Stats = { Damage = 999999 },
+            },
+        }
+    ]]
 end
 
-local buildGui = GUIBuilderSource()
-local ShopItems = CommandListSource()
-
-if not buildGui or not ShopItems then
-    warn("[OOR] Remote modules returned nil. Check the remote script content.")
-    return
-end
-
-local player = Players.LocalPlayer
-local gui = buildGui(player:WaitForChild("PlayerGui"))
-
-local main = gui.UI
-local info = main.Info
-local items = main.Items
-local action = info.Action
-
-if not main or not info or not items or not action then
-    warn("[OOR] GUI structure mismatch. Expected UI, Info, Items, or Action to be missing.")
-    return
-end
-
-local TOGGLE_KEY = Enum.KeyCode.M
-local GREY = Color3.fromRGB(172, 172, 172)
-local GREEN = Color3.fromRGB(95, 170, 70)
-local DARK = Color3.fromRGB(33, 31, 38)
-local CATEGORIES = { "Consumable", "Miscellaneous", "Ranged", "Passive", "Secret" }
-local STAT_FORMATS = {
-    Damage = "Damage: %s",
-    LungeDamage = "Lunge Damage: %s",
-    ParryWindow = "Parry Window: %ss",
-    Cooldown = "Cooldown: %ss",
-    Range = "Range: %s",
-    WalkSpeed = "Walkspeed: %s",
-    Healing = "Healing: %s",
-    Uses = "Uses: %s",
-    Cost = "Cost: $%s",
-}
-
-local selected = nil
-local tab = "Desc"
-local busy = false
-
-local function requestPurchase(itemId)
-    task.wait(0.5) 
-    return true, "Success"
-end
-
-local function owns(item)
-    if not item then return false end
-    return player:GetAttribute("Owns_" .. item.Id) == true
-end
-
-local function refresh()
-    if not info then return end
-
-    if info.Bio then
-        info.Bio.Visible = (tab == "Desc")
-    end
-    if info.Stats then
-        info.Stats.Visible = (tab == "Stats") and (selected ~= nil)
-    end
-
-    if not selected then
-        return
-    end
-
-    -- Update Info Panel
-    if info.Title then
-        info.Title.Text = selected.Name
-    end
-    if info.Price then
-        info.Price.Text = "$" .. tostring(selected.Price)
-    end
-    if info.Icon then
-        info.Icon.Image = selected.Icon
-    end
-    if info.Bio and info.Bio.Label then
-        info.Bio.Label.Text = selected.Description or ""
-    end
-
-    if info.Stats then
-        for name, format in pairs(STAT_FORMATS) do
-            local label = info.Stats:FindFirstChild(name)
-            if label then
-                local value = selected.Stats and selected.Stats[name]
-                if value ~= nil then
-                    label.Visible = true
-                    label.Text = string.format(format, tostring(value))
-                else
-                    label.Visible = false
-                end
-            end
-        end
-    end
-
-    local isOwned = owns(selected)
-    if action then
-        if action.Title then
-            action.Title.Text = isOwned and "Owned" or "Buy"
-        end
-        action.BackgroundColor3 = isOwned and GREY or GREEN
-    end
-end
-
-local function createButton(item, order)
-    local section = items:FindFirstChild(item.Category)
-    if not section then
-        warn(`[OOR] No section found for category "{item.Category}" (Item: {item.Id})`)
-        return
-    end
-
-    local button = Instance.new("ImageButton")
-    button.Name = item.Id
-    button.LayoutOrder = order
-    button.BackgroundColor3 = DARK
-    button.BorderSizePixel = 0
-    button.Image = item.Icon
-    button.Size = UDim2.fromScale(0.25, 0.25) -- Adjust size as needed by your layout
-    button.Parent = section
-
-    Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
-
-    local label = Instance.new("TextLabel")
-    label.BackgroundTransparency = 1
-    label.Position = UDim2.fromScale(0.05, 0.7)
-    label.Size = UDim2.fromScale(0.9, 0.25)
-    label.Font = Enum.Font.GothamBold
-    label.Text = item.Name
-    label.TextColor3 = Color3.new(1, 1, 1)
-    label.TextScaled = true
-    label.TextWrapped = true
-    label.Parent = button
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Thickness = 2
-    stroke.Color = Color3.new(1, 1, 1)
-    stroke.Parent = label
-
-    button.Activated:Connect(function()
-        selected = item
-        refresh()
-    end)
-
-    player:GetAttributeChangedSignal("Owns_" .. item.Id):Connect(function()
-        if selected and selected.Id == item.Id then
-            refresh()
-        end
-    end)
-end
-
-local order = 1
-for _, item in pairs(ShopItems) do
-    createButton(item, order)
-    order += 1
-end
-
-for _, category in pairs(CATEGORIES) do
-    local section = items:FindFirstChild(category)
-    local titleFrame = items:FindFirstChild(category .. "Title")
-    
-    if section and titleFrame then
-        local toggle = titleFrame:FindFirstChild("Toggle")
-        if toggle and toggle:IsA("GuiObject") then
-            toggle.Activated:Connect(function()
-                section.Visible = not section.Visible
-                -- Adjust rotation based on visibility state
-                if toggle:IsA("ImageLabel") or toggle:IsA("ImageButton") then
-                    toggle.Rotation = section.Visible and -90 or 180
-                end
-            end)
-        end
-    end
-end
-
-if items.WeaponsBtn then
-    items.WeaponsBtn.Visible = false
-end
-items.Visible = true
-
-if info.InfoBtn then
-    info.InfoBtn.Activated:Connect(function()
-        tab = "Desc"
-        refresh()
-    end)
-end
-
-if info.StatsBtn then
-    info.StatsBtn.Activated:Connect(function()
-        tab = "Stats"
-        refresh()
-    end)
-end
-
-action.Activated:Connect(function()
-    local item = selected
-    if busy or not item or owns(item) then
-        return
-    end
-    
-    busy = true
-    if action.Title then
-        action.Title.Text = "Buying..."
-    end
-
-    local ok, success, message = pcall(requestPurchase, item.Id)
-
-    if selected == item and not (ok and success) then
-        if action.Title then
-            action.Title.Text = ok and tostring(message) or "Error"
-        end
-        task.wait(1)
-    end
-
-    busy = false
-    refresh()
+local ShopItems = {}
+local ok, err = pcall(function()
+    ShopItems = load(ShopData.Value)()
 end)
+if not ok then
+    warn(`[OOR] Failed to load shop data: {err}. Using empty list.`)
+    ShopItems = {}
+end
 
-UserInputService.InputBegan:Connect(function(input, processed)
-    if not processed and input.KeyCode == TOGGLE_KEY then
-        gui.Enabled = not gui.Enabled
-    end
-end)
+-- =====================================================================
+-- 2. GUI CONSTRUCTION
+-- =====================================================================
+local function buildGUI(parent)
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "MainGUI"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    gui.Parent = parent
 
-refresh()
+    -- Main Frame
+    local ui = Instance.new("Frame")
+    ui.Name = "UI"
+    ui.BackgroundColor3 = Color3.new(0.07058823853731155, 0.07058823853731155, 0.07058823853731155)
+    ui.BackgroundTransparency = 1
+    ui.Position = UDim2.new(0.13822393119335175, 0, 0.28, 0)
+    ui.Size = UDim2.new(0.4615857005119324, 0, 0.6358843445777893, 0)
+    ui.Parent = gui
+    Instance.new("UICorner", ui)
+
+    -- Info Frame
+    local info = Instance.new("Frame")
+    info.Name = "Info"
+    info.BackgroundColor3 = Color3.new(0.2235294133424759, 0.21176470816135406, 0.25882354378700256)
+    info.Position = UDim2.new(1.024999976158142, 0, -0.22536899149417877, 0)
+    info.Size = UDim2.new(0.6199526190757751, 0, 1.2240486145019531, 0)
+    info.ZIndex = 0
+    info.Parent = ui
+    Instance.new("UICorner", info)
+
+    -- Bio Scroll
+    local bio = Instance.new("ScrollingFrame")
+    bio.Name = "Bio"
+    bio.Active = true
+    bio.BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
+    bio.BackgroundTransparency = 1
+    bio.Position = UDim2.new(0.05499992147088051, 0, 0.5091970562934875, 0)
+    bio.Size = UDim2.new(0.8840000033378601, 0, 0.33386024832725525, 0)
+    bio.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    bio.CanvasSize = UDim2.new(0, 0, 0, 0)
+    bio.ScrollBarImageColor3 = Color3.new(0, 0, 0)
+    bio.ScrollBarThickness = 6
+    bio.Parent = info
+
+    local bioLabel = Instance.new("TextLabel")
+    bioLabel.Name = "Label"
+    bioLabel.AutomaticSize = Enum.AutomaticSize.Y
+    bioLabel.BackgroundColor3 = Color3.new(1, 1, 1)
+    bioLabel.BackgroundTransparency = 1
+    bioLabel.Position = UDim2.new(0.014821364544332027, 0, 0, 0)
+    bioLabel.Size = UDim2.new(0.9703572988510132, 0, 0.07876721024513245, 0)
+    bioLabel.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+    bioLabel.RichText = true
+    bioLabel.Text = "Select something!"
+    bioLabel.TextColor3 = Color3.new(0.886274516582489, 0.886274516582489, 0.886274516582489)
+    bioLabel.TextDirection = Enum.TextDirection.LeftToRight
+    bioLabel.TextSize = 17
+    bioLabel.TextWrapped = true
+    bioLabel.TextXAlignment = Enum.TextXAlignment.Left
+    bioLabel.TextYAlignment = Enum.TextYAlignment.Top
+    bioLabel.Parent = bio
+    Instance.new("UIListLayout", bio)
+
+    -- Viewport (Hidden)
+    local viewport = Instance.new("ViewportFrame")
+    viewport.BackgroundColor3 = Color3.new(0.12941177189350128, 0.12156862765550613, 0.14901961386203766)
+    viewport.Position = UDim2.new(0.2630000114440918, 0, 0.11999999731779099, 0)
+    viewport.Size = UDim2.new(0.52458
