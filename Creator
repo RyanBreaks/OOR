@@ -1,0 +1,160 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local ShopItems = require(ReplicatedStorage:WaitForChild("ShopItems"))
+local buildGui = require(script.Parent:WaitForChild("MainGUIBuilder"))
+
+local TOGGLE_KEY = Enum.KeyCode.M
+local GREY = Color3.fromRGB(172, 172, 172)
+local GREEN = Color3.fromRGB(95, 170, 70)
+local DARK = Color3.fromRGB(33, 31, 38)
+local CATEGORIES = { "Consumable", "Miscellaneous", "Ranged", "Passive", "Secret" }
+local STAT_FORMATS = {
+	Damage = "Damage: %s",
+	LungeDamage = "Lunge Damage: %s",
+	ParryWindow = "Parry Window: %ss",
+	Cooldown = "Cooldown: %ss",
+	Range = "Range: %s",
+	WalkSpeed = "Walkspeed: %s",
+	Healing = "Healing: %s",
+	Uses = "Uses: %s",
+	Cost = "Cost: $%s",
+}
+
+local player = Players.LocalPlayer
+local gui = buildGui(player:WaitForChild("PlayerGui"))
+local main = gui.UI
+local info = main.Info
+local items = main.Items
+local action = info.Action
+
+local selected = nil
+local tab = "Desc"
+local busy = false
+
+local function requestPurchase(itemId)
+	return false, "Not linked"
+end
+
+local function owns(item)
+	return player:GetAttribute("Owns_" .. item.Id) == true
+end
+
+local function refresh()
+	info.Bio.Visible = tab == "Desc"
+	info.Stats.Visible = tab == "Stats" and selected ~= nil
+
+	if not selected then
+		return
+	end
+
+	info.Title.Text = selected.Name
+	info.Price.Text = "$" .. selected.Price
+	info.Icon.Image = selected.Icon
+	info.Bio.Label.Text = selected.Description
+
+	for name, format in STAT_FORMATS do
+		local label = info.Stats:FindFirstChild(name)
+		if label then
+			local value = selected.Stats[name]
+			label.Visible = value ~= nil
+			if value ~= nil then
+				label.Text = string.format(format, tostring(value))
+			end
+		end
+	end
+
+	action.Title.Text = if owns(selected) then "Owned" else "Buy"
+	action.BackgroundColor3 = if owns(selected) then GREY else GREEN
+end
+
+local function createButton(item, order)
+	local section = items:FindFirstChild(item.Category)
+	if not section then
+		warn(`No section for category {item.Category} ({item.Id})`)
+		return
+	end
+
+	local button = Instance.new("ImageButton")
+	button.Name = item.Id
+	button.LayoutOrder = order
+	button.BackgroundColor3 = DARK
+	button.BorderSizePixel = 0
+	button.Image = item.Icon
+
+	Instance.new("UICorner").Parent = button
+
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Position = UDim2.fromScale(0.05, 0.7)
+	label.Size = UDim2.fromScale(0.9, 0.25)
+	label.FontFace = info.Title.FontFace
+	label.Text = item.Name
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextScaled = true
+	label.Parent = button
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 2
+	stroke.Parent = label
+
+	button.Activated:Connect(function()
+		selected = item
+		refresh()
+	end)
+	button.Parent = section
+
+	player:GetAttributeChangedSignal("Owns_" .. item.Id):Connect(refresh)
+end
+
+for order, item in ShopItems do
+	createButton(item, order)
+end
+
+for _, category in CATEGORIES do
+	local section = items[category]
+	local toggle = items[category .. "Title"].Toggle
+	toggle.Activated:Connect(function()
+		section.Visible = not section.Visible
+		toggle.Rotation = if section.Visible then -90 else 180
+	end)
+end
+
+items.WeaponsBtn.Visible = false
+items.Visible = true
+refresh()
+
+info.InfoBtn.Activated:Connect(function()
+	tab = "Desc"
+	refresh()
+end)
+
+info.StatsBtn.Activated:Connect(function()
+	tab = "Stats"
+	refresh()
+end)
+
+action.Activated:Connect(function()
+	local item = selected
+	if busy or not item or owns(item) then
+		return
+	end
+	busy = true
+
+	local ok, success, message = pcall(requestPurchase, item.Id)
+
+	if selected == item and not (ok and success) then
+		action.Title.Text = if ok then message else "Error"
+		task.wait(1)
+	end
+
+	busy = false
+	refresh()
+end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+	if not processed and input.KeyCode == TOGGLE_KEY then
+		gui.Enabled = not gui.Enabled
+	end
+end)
