@@ -1,0 +1,23 @@
+local Characters = game:GetService("ReplicatedStorage").Characters.Friendly
+
+for _, Char in Characters:GetChildren() do
+local Event = game:GetService("ReplicatedStorage").Events.ClaimDeathless
+Event:InvokeServer(
+    {
+        LoadingTitle = "Visiting Stamper's home",
+        RankDamageRequirement = 1500,
+        Bio = "A lonely computer <u>Malware</u> that tries to pursue the art of <u>Stamping</u> things. Although he is malware, he isn't that dangerous and mostly harmless. <u>Stamper's</u> old so doesn't understand anything that's modern and gets nervous and confused when he sees one since he's <u>Outdated</u>. Lived in a <u>Low Quality Maze</u> for all of his life and never saw anything outside of it.",
+        LoadingBackground = "rbxassetid://12626008859",
+        Difficulty = "Medium",
+        Name = "Stamper",
+        Skin = Char.Name,
+        Icon = "rbxassetid://130094171696718",
+        LoadingTips = {
+            "Stamper can have different expressions depending on the attack he uses. This can be displayed on his monitor, pay attention to it!",
+            "Stamps can be spawned by Stamper and can do different things on what stamp it is.",
+            "Stamper wanders around instead of running towards you. Catch up to him to damage Stamper!",
+            "Stamper's projectiles can be deadly, stay far away from stamper to parry or dodge."
+        }
+    }
+)
+end
